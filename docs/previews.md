@@ -1,6 +1,7 @@
 # Pull request previews
 
-Every pull request to `aicsbench/data` that passes validation gets a preview of
+Every pull request to `aicsbench/data` that passes both `validate` and the
+trusted `guard` check for its exact head gets a preview of
 the **actual AICSbench website built from the prospective merge**, so a
 maintainer can open the submitted run pages before merging. It is a data
 preview: the site is rendered from a trusted `aicsbench/web` revision, the
@@ -17,10 +18,12 @@ Verified, and does not touch the `export` branch, GitHub Pages, or the
   `AICSbench data preview`. The comment links the stable preview URL
   `https://pr-<number>.<project>.pages.dev/`, every run page the PR adds or
   changes, the relevant task page, and the compare view.
-- **Artifact fallback:** if Cloudflare Pages is not configured, the same
-  comment links an Actions artifact instead. It is explicitly labelled
+- **Artifact fallback:** if Cloudflare Pages is not configured or a deployment
+  fails, the same comment links an Actions artifact instead. It is labelled
   "artifact only" and is **not** a hosted site. Download it, unpack it, and
-  open `index.html` (or serve the folder with any static file server).
+  open `index.html` (or serve the folder with any static file server). If the
+  live deploy succeeds, the full site is in the `preview-<head-sha>` artifact
+  attached to the `validate` run, under `site/index.html`.
 - **Failed or blocked:** the comment links the failed validation run and says
   that any earlier preview is stale. A conflicting PR, a failed `validate`,
   or a failed `guard` check cannot publish a current preview.
@@ -30,7 +33,8 @@ updates the same comment; the URL does not change.
 
 If a preview was blocked by a transient `guard` or hosting problem, a
 maintainer can re-run the `preview` workflow with the completed `validate` run
-ID (`workflow_dispatch`) to promote the existing build without a new push.
+ID and its PR number (`workflow_dispatch`) to promote the existing build without
+a new push.
 
 ## What the comment shows
 
@@ -100,8 +104,11 @@ live previews, a maintainer does this once:
    it is intentionally independent of the submission PR.
 
 If the secrets are absent or the deploy fails, the trusted workflow uploads
-the site as `preview-site-pr-<number>-<head-sha>` and labels the comment
-"artifact only". Nothing else changes.
+the full site as `preview-site-pr-<number>-<head-sha>` and labels the comment
+"artifact only". If a live deployment succeeds, the full site is in the
+`preview-<head-sha>` artifact from the `validate` run, with `index.html` at
+`site/index.html`; the separate `preview-site-pr-*` artifact is only uploaded
+for an artifact fallback.
 
 ### Cloudflare Pages project settings
 
@@ -118,9 +125,11 @@ the site as `preview-site-pr-<number>-<head-sha>` and labels the comment
 Cloudflare Pages rejects any single asset over **25 MiB**. The website's
 DuckDB-WASM bundle is about 40 MiB, so the live deploy omits files over that
 limit. The Compare page then shows its static fallback ("Could not load the
-comparison engine"); task and run pages are unaffected. The artifact fallback
-keeps the full site, including the WASM files, so serve that folder locally if
-you need the interactive Compare view.
+comparison engine"); task and run pages are unaffected. The full site,
+including the WASM files, remains available in the `validate` run's
+`preview-<head-sha>` artifact under `site/` (or in the `preview-site-pr-*`
+artifact when live hosting fails). Serve that folder locally if you need the
+interactive Compare view.
 
 ## Retention
 
@@ -154,7 +163,7 @@ Verified automatically; that still requires a maintainer edit to
 | --- | --- |
 | No preview comment | The PR's `validate` run may not have completed, or the PR is from a fork and the run's head is no longer current. Open the `validate` run. |
 | "guard has not passed" | The `guard` check for the exact head SHA must succeed. Re-run it if it was cancelled. |
-| "artifact only" | Cloudflare secrets are absent, the project name is wrong, or the deploy failed. The comment says which. The artifact is still usable. |
+| "artifact only" | Cloudflare secrets are absent or the deploy failed. The comment gives the deploy reason when available; otherwise inspect the `preview` workflow log. The artifact is still usable. |
 | "Any earlier preview is stale" | Validation or the build failed for the current head. Fix the bundle and push; the comment updates in place. |
 | Base moved warning | Another PR merged after the build. Push an update to rebuild against the new base. The preview still shows the exact tested merge. |
 | Preview URL 404 | The PR was closed and the deployment was deleted, or the Cloudflare project has not been created yet. |

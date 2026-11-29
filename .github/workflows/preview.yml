@@ -16,13 +16,17 @@ on:
         description: The completed validate workflow run to promote
         required: true
         type: string
+      pr_number:
+        description: The pull request number (for per-PR publish serialization)
+        required: true
+        type: string
 
 permissions: {}
 
-# One run per PR head branch. Queued runs do not cancel each other; each checks
-# that its head is still current before touching the stable preview URL.
+# Serialize publishing and cleanup for the same PR. Queued runs do not cancel
+# each other; the head is checked again immediately before deploying.
 concurrency:
-  group: preview-${{ github.event.workflow_run.head_repository.full_name || github.repository }}-${{ github.event.workflow_run.head_branch || github.run_id }}
+  group: preview-pr-${{ github.event.workflow_run.pull_requests[0].number || inputs.pr_number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -51,6 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
           EVENT_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           EVENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
@@ -128,12 +133,22 @@ jobs:
           fi
 
           pr_number="$(jq -r '.number' "$RUNNER_TEMP/pr.json")"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$pr_number" != "$INPUT_PR_NUMBER" ]; then
+            echo "The selected validation run does not belong to the requested pull request."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           base_sha="$(jq -r '.base.sha' "$RUNNER_TEMP/pr.json")"
           head_repo="$(jq -r '.head.repo.full_name' "$RUNNER_TEMP/pr.json")"
           head_ref="$(jq -r '.head.ref' "$RUNNER_TEMP/pr.json")"
           base_ref="$(jq -r '.base.ref' "$RUNNER_TEMP/pr.json")"
-          mergeable="$(jq -r '.mergeable | if . == null then "unknown" else tostring end' "$RUNNER_TEMP/pr.json")"
-          mergeable_state="$(jq -r '.mergeable_state // ""' "$RUNNER_TEMP/pr.json")"
+          for attempt in $(seq 1 6); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number" > "$RUNNER_TEMP/pr-detail.json"
+            mergeable="$(jq -r '.mergeable | if . == null then "unknown" else tostring end' "$RUNNER_TEMP/pr-detail.json")"
+            mergeable_state="$(jq -r '.mergeable_state // ""' "$RUNNER_TEMP/pr-detail.json")"
+            [ "$mergeable" != "unknown" ] && break
+            sleep 5
+          done
           {
             echo "pr_number=$pr_number"
             echo "base_sha=$base_sha"
@@ -162,7 +177,13 @@ jobs:
               base_moved: false}' \
             > "$RUNNER_TEMP/preview/state.json"
 
-          if [ "$mergeable" = "false" ] || [ "$mergeable_state" = "dirty" ]; then
+          if [ "$mergeable" = "unknown" ]; then
+            jq '.status = "blocked"
+                | .reason = "GitHub has not resolved whether this pull request can be merged; retry the preview shortly."' \
+              "$RUNNER_TEMP/preview/state.json" > "$RUNNER_TEMP/preview/state.tmp"
+            mv "$RUNNER_TEMP/preview/state.tmp" "$RUNNER_TEMP/preview/state.json"
+            echo "state=blocked" >> "$GITHUB_OUTPUT"
+          elif [ "$mergeable" = "false" ] || [ "$mergeable_state" = "dirty" ]; then
             jq '.status = "blocked"
                 | .reason = "The pull request conflicts with `main`, so there is no prospective merge to preview."' \
               "$RUNNER_TEMP/preview/state.json" > "$RUNNER_TEMP/preview/state.tmp"
@@ -184,18 +205,26 @@ jobs:
           conclusion=""
           guard_url=""
           for attempt in $(seq 1 30); do
-            gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" \
-              > "$RUNNER_TEMP/checks.json"
-            result="$(jq -r '([.check_runs[] | select(.name == "guard")]
-                | sort_by(.started_at // "") | last // {})
-                | [(.conclusion // "pending"), (.html_url // "")] | @tsv' \
-              "$RUNNER_TEMP/checks.json")"
-            conclusion="${result%%$'\t'*}"
-            guard_url="${result#*$'\t'}"
-            case "$conclusion" in
-              success) break ;;
-              failure|cancelled|timed_out|action_required|stale) break ;;
-            esac
+            gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" \
+              -f head_sha="$HEAD_SHA" -f event=pull_request_target -f per_page=100 \
+              > "$RUNNER_TEMP/guard-runs.json"
+            guard_run="$(jq -r '[.workflow_runs[]
+                | select(.path == ".github/workflows/guard.yml")]
+                | sort_by(.created_at) | last // empty | .id // empty' \
+              "$RUNNER_TEMP/guard-runs.json")"
+            if [ -n "$guard_run" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$guard_run/jobs?per_page=100" \
+                > "$RUNNER_TEMP/guard-jobs.json"
+              result="$(jq -r '([.jobs[] | select(.name == "guard")] | last // {})
+                  | [(.conclusion // "pending"), (.html_url // "")] | @tsv' \
+                "$RUNNER_TEMP/guard-jobs.json")"
+              conclusion="${result%%$'\t'*}"
+              guard_url="${result#*$'\t'}"
+              case "$conclusion" in
+                success) break ;;
+                failure|cancelled|timed_out|action_required|stale) break ;;
+              esac
+            fi
             sleep 10
           done
           if [ "$conclusion" != "success" ]; then
@@ -294,10 +323,29 @@ jobs:
             "$state" > "$state.tmp"
           mv "$state.tmp" "$state"
 
-      - name: Publish the preview
-        id: publish
+      - name: Confirm the pull request head is still current
+        id: current
         if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+          if [ "$(jq -r '.state' <<<"$pr")" != "open" ] || \
+             [ "$(jq -r '.head.sha' <<<"$pr")" != "$HEAD_SHA" ]; then
+            echo "The pull request head changed or closed before deployment; skipping this preview."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish the preview
+        id: publish
+        if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true' && steps.current.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PREVIEW_PROJECT: aicsbench-data-preview
@@ -326,6 +374,13 @@ jobs:
             jq '.trimmed = true' "$state" > "$state.tmp"
             mv "$state.tmp" "$state"
           fi
+          pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+          if [ "$(jq -r '.state' <<<"$pr")" != "open" ] || \
+             [ "$(jq -r '.head.sha' <<<"$pr")" != "$HEAD_SHA" ]; then
+            echo "The pull request head changed or closed immediately before deployment; skipping this preview."
+            echo "mode=stale" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           cd "$RUNNER_TEMP/preview"
           if CI=true WRANGLER_SEND_METRICS=false npx --yes wrangler@4.169.0 pages deploy site-deploy \
                --project-name "$PREVIEW_PROJECT" \
@@ -350,7 +405,7 @@ jobs:
 
       - name: Upload the artifact fallback
         id: artifact
-        if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true' && steps.publish.outputs.mode != 'live'
+        if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true' && steps.current.outputs.current == 'true' && steps.publish.outputs.mode != 'live'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: preview-site-pr-${{ steps.resolve.outputs.pr_number }}-${{ steps.resolve.outputs.head_sha }}
@@ -371,13 +426,19 @@ jobs:
           mv "$state.tmp" "$state"
 
       - name: Update the pull request comment
-        if: always() && steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != ''
+        if: always() && steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != '' && (steps.current.outputs.current == 'true' || steps.guard.outputs.state != 'ready' || steps.verify.outputs.ok != 'true')
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
           HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
         run: |
           set -euo pipefail
+          pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+          if [ "$(jq -r '.state' <<<"$pr")" != "open" ] || \
+             [ "$(jq -r '.head.sha' <<<"$pr")" != "$HEAD_SHA" ]; then
+            echo "The pull request head changed or closed before the comment update; keeping its current comment."
+            exit 0
+          fi
           state="$RUNNER_TEMP/preview/state.json"
           if [ ! -f "$state" ]; then
             jq -n --arg repository "$GITHUB_REPOSITORY" \

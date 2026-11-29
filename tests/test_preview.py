@@ -522,6 +522,21 @@ def test_verify_rejects_a_page_without_noindex(tmp_path: Path):
         verify(make_site(tmp_path, noindex=False))
 
 
+def test_verify_rejects_noindex_inside_an_html_comment(tmp_path: Path):
+    site = make_site(tmp_path)
+    for page in site.rglob("*.html"):
+        page.write_text(f"<!-- {preview.NOINDEX_META} -->", encoding="utf-8")
+    with pytest.raises(preview.PreviewError, match="noindex"):
+        verify(site)
+
+
+def test_verify_requires_a_root_robots_disallow_line(tmp_path: Path):
+    site = make_site(tmp_path)
+    (site / "robots.txt").write_text("Disallow: /private\n", encoding="utf-8")
+    with pytest.raises(preview.PreviewError, match="does not disallow crawlers"):
+        verify(site)
+
+
 def test_verify_rejects_an_unsafe_run_path(tmp_path: Path):
     data = metadata()
     data["affected_runs"] = [{**data["affected_runs"][0], "path": "/runs/../x/"}]
@@ -620,6 +635,11 @@ def test_deployment_ids_filters_by_pr_branch():
                 "id": "4",
                 "deployment_trigger": {"metadata": {}},
                 "aliases": ["https://pr-53.aicsbench-data-preview.pages.dev"],
+            },
+            {
+                "id": "5",
+                "deployment_trigger": {"metadata": {}},
+                "aliases": ["https://fix-pr-53.aicsbench-data-preview.pages.dev"],
             },
         ],
     }
@@ -916,7 +936,9 @@ def test_preview_deploy_steps_require_a_successful_guard():
         "Publish the preview",
         "Upload the artifact fallback",
     ):
-        assert "steps.guard.outputs.state == 'ready'" in steps[name]["if"], name
+        condition = steps[name]["if"]
+        assert "steps.guard.outputs.state == 'ready'" in condition, name
+        assert "||" not in condition, name
 
 
 def test_cleanup_skips_a_reopened_pr():
@@ -928,7 +950,57 @@ def test_cleanup_skips_a_reopened_pr():
     }
     assert steps["Check the pull request is still closed"]["id"] == "state"
     for name in ("Delete the preview deployments", "Mark the preview comment expired"):
-        assert "steps.state.outputs.skip" in steps[name]["if"], name
+        assert steps[name]["if"] == "steps.state.outputs.skip != 'true'", name
+
+
+def test_preview_and_cleanup_share_per_pr_concurrency():
+    preview_concurrency = _workflow("preview.yml")["concurrency"]["group"]
+    cleanup_concurrency = _workflow("preview-cleanup.yml")["concurrency"]["group"]
+    assert "preview-pr-" in preview_concurrency
+    assert cleanup_concurrency == "preview-pr-${{ github.event.pull_request.number }}"
+
+
+def test_preview_guard_gate_uses_the_trusted_guard_workflow():
+    text = (WORKFLOWS / "preview.yml").read_text(encoding="utf-8")
+    assert "event=pull_request_target" in text
+    assert '.path == ".github/workflows/guard.yml"' in text
+    assert 'select(.name == "guard")' in text
+    assert "check-runs" not in text
+
+
+def test_preview_rechecks_the_pr_before_deploy_and_comment():
+    text = (WORKFLOWS / "preview.yml").read_text(encoding="utf-8")
+    assert text.count('gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"') >= 3
+    assert "immediately before deployment" in text
+    assert "before the comment update" in text
+
+
+def test_cleanup_forces_deletion_of_aliased_pages_deployments():
+    text = (WORKFLOWS / "preview-cleanup.yml").read_text(encoding="utf-8")
+    assert '"$api/$id?force=true"' in text
+
+
+def test_manual_preview_dispatch_requires_pr_number():
+    inputs = _workflow("preview.yml")["on"]["workflow_dispatch"]["inputs"]
+    assert inputs["run_id"]["required"] is True
+    assert inputs["pr_number"]["required"] is True
+
+
+def test_artifact_comment_reports_deploy_failure_reason():
+    body = preview.render_comment(
+        {
+            "status": "artifact",
+            "reason": "Cloudflare Pages deploy failed; static site is available as an artifact.",
+            "artifact_url": "https://example.test/artifact",
+        },
+        None,
+        repository="AICSbench/data",
+        pr=53,
+        head_sha=HEAD,
+    )
+    assert "artifact only" in body
+    assert "Cloudflare Pages deploy failed" in body
+    assert "hosting not configured" not in body
 
 
 def test_comment_script_uses_the_same_marker():

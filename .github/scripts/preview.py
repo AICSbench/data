@@ -20,6 +20,7 @@ import sys
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
@@ -404,11 +405,30 @@ def _check_site_files(site: Path) -> int:
         if path.is_file() and path.suffix.lower() in (".html", ".htm"):
             html_count += 1
             text = path.read_text(encoding="utf-8", errors="replace")
-            if NOINDEX_META not in text:
+            if not _has_noindex_meta(text):
                 raise PreviewError(f"{path}: missing {NOINDEX_META}")
     if html_count == 0:
         raise PreviewError(f"{site}: no HTML pages")
     return html_count
+
+
+def _has_noindex_meta(text: str) -> bool:
+    class RobotsMetaParser(HTMLParser):
+        found = False
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag.lower() != "meta":
+                return
+            values = {key.lower(): (value or "") for key, value in attrs}
+            if values.get("name", "").lower() == "robots" and "noindex" in {
+                token.strip().lower()
+                for token in values.get("content", "").split(",")
+            }:
+                self.found = True
+
+    parser = RobotsMetaParser()
+    parser.feed(text)
+    return parser.found
 
 
 def verify_artifact(
@@ -439,14 +459,22 @@ def verify_artifact(
     if not (site / "index.html").is_file():
         raise PreviewError(f"{site}: index.html is missing")
     robots = site / "robots.txt"
-    if not robots.is_file() or "Disallow: /" not in robots.read_text(
-        encoding="utf-8", errors="replace"
-    ):
+    robots_rules = (
+        robots.read_text(encoding="utf-8", errors="replace").splitlines()
+        if robots.is_file()
+        else []
+    )
+    if not any(re.fullmatch(r"\s*Disallow:\s*/\s*(?:#.*)?", line, re.IGNORECASE)
+               for line in robots_rules):
         raise PreviewError(f"{robots}: does not disallow crawlers")
     headers = site / "_headers"
-    if not headers.is_file() or "X-Robots-Tag: noindex" not in headers.read_text(
-        encoding="utf-8", errors="replace"
-    ):
+    header_lines = (
+        headers.read_text(encoding="utf-8", errors="replace").splitlines()
+        if headers.is_file()
+        else []
+    )
+    if not any(re.fullmatch(r"\s*X-Robots-Tag:\s*noindex(?:\s*,\s*nofollow)?\s*", line, re.IGNORECASE)
+               for line in header_lines):
         raise PreviewError(f"{headers}: does not send X-Robots-Tag: noindex")
     _check_site_files(site)
 
@@ -559,7 +587,11 @@ def deployment_ids(
         aliases = deployment.get("aliases") or []
         matched = metadata.get("branch") == branch or (
             alias is not None
-            and any(isinstance(entry, str) and alias in entry for entry in aliases)
+            and any(
+                isinstance(entry, str)
+                and entry.removeprefix("https://").removeprefix("http://").rstrip("/") == alias
+                for entry in aliases
+            )
         )
         if matched and isinstance(deployment.get("id"), str):
             ids.append(deployment["id"])
@@ -667,7 +699,7 @@ def render_comment(
 
     labels = {
         "ready": "✅ ready",
-        "artifact": "⚠️ artifact only (hosting not configured)",
+        "artifact": "⚠️ artifact only",
         "failed": "❌ not built",
         "blocked": "⏳ blocked",
         "expired": "⌛ expired",
@@ -684,9 +716,10 @@ def render_comment(
             link += f" · [validation run]({run_url})"
         lines.append(link)
     elif status == "artifact":
+        cause = md_text(reason) if reason else "Cloudflare Pages hosting is not configured."
         lines.append(
-            "**No live preview URL.** Cloudflare Pages hosting is not configured, "
-            "so the built static site is an Actions artifact."
+            f"**No live preview URL.** {cause} "
+            "The built static site is an Actions artifact."
         )
         if artifact_url:
             name = f" (`{artifact_name}`)" if artifact_name else ""

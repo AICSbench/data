@@ -12,7 +12,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: preview-cleanup-${{ github.event.pull_request.number }}
+  group: preview-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
@@ -88,7 +88,7 @@ jobs:
           for id in "${ids[@]}"; do
             curl -fsS -X DELETE \
               -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-              "$api/$id" > /dev/null
+              "$api/$id?force=true" > /dev/null
             deleted=$((deleted + 1))
           done
           echo "Deleted $deleted preview deployment(s) for PR #$PR_NUMBER."

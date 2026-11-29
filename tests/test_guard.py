@@ -349,7 +349,7 @@ def test_only_trusted_workflows_use_secrets():
                 "CLOUDFLARE_ACCOUNT_ID",
             }, name
         elif name != "publish.yml":
-            assert not re.search(r"\bsecrets\.\w", text), name
+            assert not re.search(r"\bsecrets(?:\.\w+|\s*\[)", text), name
     wf = _workflow("publish.yml")
     # Workflow-level keys (env, defaults, ...) reach every job, so none may hold the token.
     outside_jobs = {key: value for key, value in wf.items() if key != "jobs"}
