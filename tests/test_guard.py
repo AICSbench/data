@@ -245,7 +245,7 @@ def _steps(workflow):
     return [step for job in workflow["jobs"].values() for step in job.get("steps", [])]
 
 
-PR_REFERENCE = re.compile(r"github\.(event\.pull_request|head_ref)|refs/pull/", re.I)
+PR_REFERENCE = re.compile(r"github\.(event\.pull_request|head_ref)|refs/pull/", re.IGNORECASE)
 
 
 def test_guard_runs_on_pull_request_target_only():
@@ -305,9 +305,23 @@ def test_actions_are_pinned_to_a_full_sha_with_a_version_comment(name):
 # widened permission fails here until it is reviewed and added.
 PERMISSIONS = {
     "guard.yml": {"guard": {"contents": "read", "pull-requests": "read"}},
-    "validate.yml": {"validate": {"contents": "read"}},
+    "validate.yml": {
+        "validate": {"contents": "read"},
+        "preview-build": {"contents": "read"},
+    },
     "test-guard.yml": {"test-guard": {"contents": "read"}},
     "publish.yml": {"export": {"contents": "write"}, "notify-web": {}},
+    "preview.yml": {
+        "preview": {
+            "actions": "read",
+            "checks": "read",
+            "contents": "read",
+            "pull-requests": "write",
+        }
+    },
+    "preview-cleanup.yml": {
+        "cleanup": {"contents": "read", "pull-requests": "write"}
+    },
 }
 
 
@@ -322,11 +336,20 @@ def test_job_permissions_match_the_allowlist(name):
     assert {job: spec.get("permissions") for job, spec in wf["jobs"].items()} == PERMISSIONS[name]
 
 
-def test_web_dispatch_token_only_in_notify_web():
+def test_only_trusted_workflows_use_secrets():
+    trusted = {"preview.yml", "preview-cleanup.yml"}
     for name in ALL:
         text = (WORKFLOWS / name).read_text(encoding="utf-8")
         if name != "publish.yml":
-            assert "WEB_DISPATCH_TOKEN" not in text and not re.search(r"\bsecrets\.\w", text), name
+            assert "WEB_DISPATCH_TOKEN" not in text, name
+        if name in trusted:
+            # The preview workflows may only see the Cloudflare credentials.
+            assert set(re.findall(r"\bsecrets\.(\w+)", text)) <= {
+                "CLOUDFLARE_API_TOKEN",
+                "CLOUDFLARE_ACCOUNT_ID",
+            }, name
+        elif name != "publish.yml":
+            assert not re.search(r"\bsecrets\.\w", text), name
     wf = _workflow("publish.yml")
     # Workflow-level keys (env, defaults, ...) reach every job, so none may hold the token.
     outside_jobs = {key: value for key, value in wf.items() if key != "jobs"}

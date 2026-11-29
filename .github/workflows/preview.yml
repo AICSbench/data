@@ -1,0 +1,397 @@
+# Publishes the preview built by validate.yml and keeps one comment on the PR.
+#
+# This workflow runs from the base branch on workflow_run and never checks out
+# or executes the pull request's code. The downloaded build is untrusted input:
+# it is served as static files on a separate preview origin, never on the
+# production site. It has no production credentials and cannot push branches.
+name: preview
+
+on:
+  workflow_run:
+    workflows: [validate]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The completed validate workflow run to promote
+        required: true
+        type: string
+
+permissions: {}
+
+# One run per PR head branch. Queued runs do not cancel each other; each checks
+# that its head is still current before touching the stable preview URL.
+concurrency:
+  group: preview-${{ github.event.workflow_run.head_repository.full_name || github.repository }}-${{ github.event.workflow_run.head_branch || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read # download the build artifact from the validate run
+      checks: read # require the guard check
+      contents: read # check out the trusted base branch only
+      pull-requests: write # keep one comment on the PR
+    steps:
+      - name: Check out the trusted base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Resolve the pull request and validate run
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          EVENT_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          EVENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          EVENT_RUN_EVENT: ${{ github.event.workflow_run.event }}
+          EVENT_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          EVENT_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EVENT_RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            run_id="$INPUT_RUN_ID"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/run.json"
+            run_attempt="$(jq -r '.run_attempt' "$RUNNER_TEMP/run.json")"
+            conclusion="$(jq -r '.conclusion' "$RUNNER_TEMP/run.json")"
+            run_event="$(jq -r '.event' "$RUNNER_TEMP/run.json")"
+            head_sha="$(jq -r '.head_sha' "$RUNNER_TEMP/run.json")"
+            head_repo="$(jq -r '.head_repository.full_name // ""' "$RUNNER_TEMP/run.json")"
+            head_branch="$(jq -r '.head_branch // ""' "$RUNNER_TEMP/run.json")"
+            run_url="$(jq -r '.html_url' "$RUNNER_TEMP/run.json")"
+          else
+            run_id="$EVENT_RUN_ID"
+            run_attempt="$EVENT_RUN_ATTEMPT"
+            conclusion="$EVENT_CONCLUSION"
+            run_event="$EVENT_RUN_EVENT"
+            head_sha="$EVENT_HEAD_SHA"
+            head_repo="$EVENT_HEAD_REPO"
+            head_branch="$EVENT_HEAD_BRANCH"
+            run_url="$EVENT_RUN_URL"
+          fi
+          {
+            echo "run_id=$run_id"
+            echo "run_attempt=$run_attempt"
+            echo "conclusion=$conclusion"
+            echo "run_event=$run_event"
+            echo "head_sha=$head_sha"
+            echo "head_repo=$head_repo"
+            echo "head_branch=$head_branch"
+            echo "run_url=$run_url"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ "$run_event" != "pull_request" ]; then
+            echo "Not a pull_request run; nothing to preview."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The API is the source of truth for the current PR head. A run for an
+          # older head finds no open PR whose head.sha is this run's head. Filter
+          # by head owner + branch because the commit endpoint is unreliable for
+          # commits that live only in a fork.
+          if [ -n "$head_branch" ] && [ -n "$head_repo" ]; then
+            gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+              -f state=open -f base=main \
+              -f "head=${head_repo%%/*}:${head_branch}" -f per_page=100 \
+              > "$RUNNER_TEMP/pulls.json"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/commits/$head_sha/pulls?per_page=100" \
+              > "$RUNNER_TEMP/pulls.json"
+          fi
+          select_args=(--pulls "$RUNNER_TEMP/pulls.json"
+            --repository "$GITHUB_REPOSITORY"
+            --head-sha "$head_sha"
+            --base-ref main
+            --out "$RUNNER_TEMP/pr.json")
+          if [ -n "$head_repo" ]; then
+            select_args+=(--head-repo "$head_repo")
+          fi
+          if ! python3 .github/scripts/preview.py select-pr "${select_args[@]}"; then
+            echo "No open PR has $head_sha as its current head; nothing to preview."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          pr_number="$(jq -r '.number' "$RUNNER_TEMP/pr.json")"
+          base_sha="$(jq -r '.base.sha' "$RUNNER_TEMP/pr.json")"
+          head_repo="$(jq -r '.head.repo.full_name' "$RUNNER_TEMP/pr.json")"
+          head_ref="$(jq -r '.head.ref' "$RUNNER_TEMP/pr.json")"
+          base_ref="$(jq -r '.base.ref' "$RUNNER_TEMP/pr.json")"
+          mergeable="$(jq -r '.mergeable | if . == null then "unknown" else tostring end' "$RUNNER_TEMP/pr.json")"
+          mergeable_state="$(jq -r '.mergeable_state // ""' "$RUNNER_TEMP/pr.json")"
+          {
+            echo "pr_number=$pr_number"
+            echo "base_sha=$base_sha"
+            echo "head_repo=$head_repo"
+            echo "head_ref=$head_ref"
+            echo "base_ref=$base_ref"
+          } >> "$GITHUB_OUTPUT"
+
+          jq -n \
+            --arg repository "$GITHUB_REPOSITORY" \
+            --arg pr_number "$pr_number" \
+            --arg head_sha "$head_sha" \
+            --arg base_sha "$base_sha" \
+            --arg head_repo "$head_repo" \
+            --arg head_ref "$head_ref" \
+            --arg run_id "$run_id" \
+            --arg run_attempt "$run_attempt" \
+            --arg run_url "$run_url" \
+            --arg conclusion "$conclusion" \
+            '{status: "ready", reason: "", repository: $repository,
+              pr_number: ($pr_number | tonumber), head_sha: $head_sha,
+              base_sha: $base_sha, head_repo: $head_repo, head_ref: $head_ref,
+              run_id: ($run_id | tonumber), run_attempt: ($run_attempt | tonumber),
+              run_url: $run_url, conclusion: $conclusion,
+              deploy_url: "", artifact_name: "", artifact_url: "",
+              base_moved: false}' \
+            > "$RUNNER_TEMP/preview/state.json"
+
+          if [ "$mergeable" = "false" ] || [ "$mergeable_state" = "dirty" ]; then
+            jq '.status = "blocked"
+                | .reason = "The pull request conflicts with `main`, so there is no prospective merge to preview."' \
+              "$RUNNER_TEMP/preview/state.json" > "$RUNNER_TEMP/preview/state.tmp"
+            mv "$RUNNER_TEMP/preview/state.tmp" "$RUNNER_TEMP/preview/state.json"
+            echo "state=blocked" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=ready" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Require the guard check
+        id: guard
+        if: steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != '' && steps.resolve.outputs.state == 'ready'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          conclusion=""
+          guard_url=""
+          for attempt in $(seq 1 30); do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" \
+              > "$RUNNER_TEMP/checks.json"
+            result="$(jq -r '([.check_runs[] | select(.name == "guard")]
+                | sort_by(.started_at // "") | last // {})
+                | [(.conclusion // "pending"), (.html_url // "")] | @tsv' \
+              "$RUNNER_TEMP/checks.json")"
+            conclusion="${result%%$'\t'*}"
+            guard_url="${result#*$'\t'}"
+            case "$conclusion" in
+              success) break ;;
+              failure|cancelled|timed_out|action_required|stale) break ;;
+            esac
+            sleep 10
+          done
+          if [ "$conclusion" != "success" ]; then
+            jq --arg reason "The \`guard\` check has not passed for this commit, so the preview is withheld." \
+               --arg url "$guard_url" \
+               '.status = "blocked" | .reason = $reason | .guard_url = $url' \
+              "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "state=blocked" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=ready" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Record a failed validation run
+        if: steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != '' && steps.resolve.outputs.state == 'ready' && steps.guard.outputs.state == 'ready' && steps.resolve.outputs.conclusion != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          reason="Validation or the preview build did not complete successfully."
+          if [ "${{ steps.resolve.outputs.conclusion }}" = "cancelled" ]; then
+            reason="The validation run was cancelled."
+          else
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/${{ steps.resolve.outputs.run_id }}/jobs?per_page=100" \
+              > "$RUNNER_TEMP/jobs.json" || true
+            failed="$(jq -r '[.jobs[]? | select(.conclusion == "failure") | .name] | join(", ")' \
+              "$RUNNER_TEMP/jobs.json" 2>/dev/null || true)"
+            if [ -n "$failed" ]; then
+              reason="The ${failed} job failed."
+            fi
+          fi
+          jq --arg reason "$reason" '.status = "failed" | .reason = $reason' \
+            "$state" > "$state.tmp"
+          mv "$state.tmp" "$state"
+          echo "state=failed" >> "$GITHUB_OUTPUT"
+
+      - name: Download the preview build
+        id: download
+        if: steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != '' && steps.resolve.outputs.state == 'ready' && steps.guard.outputs.state == 'ready' && steps.resolve.outputs.conclusion == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: preview-${{ steps.resolve.outputs.head_sha }}
+          run-id: ${{ steps.resolve.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/preview
+
+      - name: Verify the preview build
+        id: verify
+        if: steps.guard.outputs.state == 'ready' && steps.download.outcome == 'success'
+        env:
+          BASE_SHA: ${{ steps.resolve.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          if [ ! -f "$RUNNER_TEMP/preview/preview.json" ] || [ ! -d "$RUNNER_TEMP/preview/site" ]; then
+            jq '.status = "failed" | .reason = "The preview build artifact is missing."' \
+              "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          set +e
+          python3 .github/scripts/preview.py verify-artifact \
+            --metadata "$RUNNER_TEMP/preview/preview.json" \
+            --site "$RUNNER_TEMP/preview/site" \
+            --repository "$GITHUB_REPOSITORY" \
+            --pr "${{ steps.resolve.outputs.pr_number }}" \
+            --head-sha "${{ steps.resolve.outputs.head_sha }}" \
+            --run-id "${{ steps.resolve.outputs.run_id }}" \
+            --current-base-sha "$BASE_SHA"
+          code=$?
+          set -e
+          if [ "$code" -eq 3 ]; then
+            jq '.base_moved = true' "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            jq '.status = "failed" | .reason = "The preview build artifact failed verification."' \
+              "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Record a missing preview build
+        if: steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != '' && steps.resolve.outputs.state == 'ready' && steps.guard.outputs.state == 'ready' && steps.resolve.outputs.conclusion == 'success' && steps.download.outcome != 'success'
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          jq '.status = "failed" | .reason = "The preview build artifact could not be downloaded."' \
+            "$state" > "$state.tmp"
+          mv "$state.tmp" "$state"
+
+      - name: Publish the preview
+        id: publish
+        if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_PROJECT: aicsbench-data-preview
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Cloudflare Pages is not configured; using the artifact fallback."
+            jq '.status = "artifact"' "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "mode=artifact" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Cloudflare Pages rejects any single asset over 25 MiB. The website's
+          # DuckDB-WASM bundle is ~40 MiB, so the live copy omits oversized files
+          # and the Compare page shows its static fallback. The artifact fallback
+          # below keeps the full site, including the WASM files.
+          rm -rf "$RUNNER_TEMP/preview/site-deploy"
+          cp -a "$RUNNER_TEMP/preview/site" "$RUNNER_TEMP/preview/site-deploy"
+          oversized="$(find "$RUNNER_TEMP/preview/site-deploy" -type f -size +25M -print -delete)"
+          if [ -n "$oversized" ]; then
+            echo "Omitting files over Cloudflare's 25 MiB limit:"
+            echo "$oversized"
+            jq '.trimmed = true' "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+          fi
+          cd "$RUNNER_TEMP/preview"
+          if CI=true WRANGLER_SEND_METRICS=false npx --yes wrangler@4.169.0 pages deploy site-deploy \
+               --project-name "$PREVIEW_PROJECT" \
+               --branch "pr-$PR_NUMBER" \
+               --commit-hash "$HEAD_SHA" \
+               --commit-message "AICSbench data preview for PR #$PR_NUMBER" \
+               --commit-dirty=true; then
+            url="https://pr-$PR_NUMBER.$PREVIEW_PROJECT.pages.dev/"
+            jq --arg url "$url" '.status = "ready" | .deploy_url = $url' \
+              "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "mode=live" >> "$GITHUB_OUTPUT"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Cloudflare Pages deploy failed; using the artifact fallback."
+            jq '.status = "artifact"
+                | .reason = "Cloudflare Pages deploy failed; the static site is available as an artifact."' \
+              "$state" > "$state.tmp"
+            mv "$state.tmp" "$state"
+            echo "mode=artifact" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the artifact fallback
+        id: artifact
+        if: steps.guard.outputs.state == 'ready' && steps.verify.outputs.ok == 'true' && steps.publish.outputs.mode != 'live'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-site-pr-${{ steps.resolve.outputs.pr_number }}-${{ steps.resolve.outputs.head_sha }}
+          path: ${{ runner.temp }}/preview/site
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Record the artifact fallback
+        if: steps.artifact.outcome == 'success'
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          jq --arg name "preview-site-pr-${{ steps.resolve.outputs.pr_number }}-${{ steps.resolve.outputs.head_sha }}" \
+             --arg url "${{ steps.artifact.outputs.artifact-url }}" \
+             '.status = "artifact" | .artifact_name = $name | .artifact_url = $url' \
+            "$state" > "$state.tmp"
+          mv "$state.tmp" "$state"
+
+      - name: Update the pull request comment
+        if: always() && steps.resolve.outputs.skip != 'true' && steps.resolve.outputs.pr_number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/preview/state.json"
+          if [ ! -f "$state" ]; then
+            jq -n --arg repository "$GITHUB_REPOSITORY" \
+              --arg pr "$PR_NUMBER" --arg head "$HEAD_SHA" \
+              --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              '{status: "failed", reason: "The preview workflow did not finish; see the workflow run.",
+                repository: $repository, pr_number: ($pr | tonumber), head_sha: $head,
+                run_url: $run}' > "$state"
+          fi
+          python3 .github/scripts/preview.py comment \
+            --state "$state" \
+            --metadata "$RUNNER_TEMP/preview/preview.json" \
+            --repository "$GITHUB_REPOSITORY" \
+            --pr "$PR_NUMBER" \
+            --head-sha "$HEAD_SHA" \
+            --out "$RUNNER_TEMP/comment.md"
+          .github/scripts/upsert-comment.sh "$PR_NUMBER" "$RUNNER_TEMP/comment.md"
