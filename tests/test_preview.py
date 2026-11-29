@@ -859,10 +859,15 @@ def test_preview_workflow_runs_from_the_base_branch_only():
     job = workflow["jobs"]["preview"]
     assert job["permissions"] == {
         "actions": "read",
-        "checks": "read",
         "contents": "read",
         "pull-requests": "write",
     }
+    resolver = workflow["jobs"]["resolve-pr"]
+    assert resolver["permissions"] == {"actions": "read", "pull-requests": "read"}
+    assert resolver["outputs"]["pr_number"] == "${{ steps.resolve.outputs.pr_number }}"
+    resolver_script = resolver["steps"][0]["run"]
+    assert "head_sha" in resolver_script and "head_repo" in resolver_script
+    assert 'echo "pr_number=$pr_number"' in resolver_script
     checkouts = _checkouts(workflow)
     assert len(checkouts) == 1
     with_ = checkouts[0]["with"]
@@ -954,10 +959,18 @@ def test_cleanup_skips_a_reopened_pr():
 
 
 def test_preview_and_cleanup_share_per_pr_concurrency():
-    preview_concurrency = _workflow("preview.yml")["concurrency"]["group"]
-    cleanup_concurrency = _workflow("preview-cleanup.yml")["concurrency"]["group"]
-    assert "preview-pr-" in preview_concurrency
-    assert cleanup_concurrency == "preview-pr-${{ github.event.pull_request.number }}"
+    preview = _workflow("preview.yml")
+    preview_concurrency = preview["jobs"]["preview"]["concurrency"]
+    cleanup_concurrency = _workflow("preview-cleanup.yml")["concurrency"]
+    assert "concurrency" not in preview
+    assert preview["jobs"]["preview"]["needs"] == "resolve-pr"
+    assert preview["jobs"]["resolve-pr"]["outputs"]["pr_number"]
+    assert preview_concurrency["group"] == "preview-pr-${{ needs.resolve-pr.outputs.pr_number }}"
+    assert "github.run_id" not in preview_concurrency["group"]
+    assert cleanup_concurrency["group"] == "preview-pr-${{ github.event.pull_request.number }}"
+    assert preview_concurrency["cancel-in-progress"] is False
+    assert cleanup_concurrency["cancel-in-progress"] is False
+    assert preview_concurrency["queue"] == cleanup_concurrency["queue"] == "max"
 
 
 def test_preview_guard_gate_uses_the_trusted_guard_workflow():

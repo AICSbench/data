@@ -14,6 +14,7 @@ permissions: {}
 concurrency:
   group: preview-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   cleanup:

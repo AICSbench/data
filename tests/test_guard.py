@@ -312,9 +312,9 @@ PERMISSIONS = {
     "test-guard.yml": {"test-guard": {"contents": "read"}},
     "publish.yml": {"export": {"contents": "write"}, "notify-web": {}},
     "preview.yml": {
+        "resolve-pr": {"actions": "read", "pull-requests": "read"},
         "preview": {
             "actions": "read",
-            "checks": "read",
             "contents": "read",
             "pull-requests": "write",
         }
