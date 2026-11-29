@@ -1,0 +1,329 @@
+{
+  "trial_id": "t-d266609376d7",
+  "run_id": "20261127T223623Z-cfec11",
+  "task_id": "url-shortener-api",
+  "task_version": "1",
+  "trial_index": 0,
+  "execution_order": 48,
+  "max_repairs": 0,
+  "max_parallel": 3,
+  "status": "passed",
+  "agent": {
+    "name": "amp",
+    "version": "0.0.1795276835-g0feb0c",
+    "requested_model": "openai/gpt-6-luna",
+    "reported_model": {
+      "value": null,
+      "availability": "unavailable",
+      "source": null,
+      "unit": null,
+      "note": "Amp routes across models; the CLI only echoes the requested mode or model and does not report which model(s) served the run"
+    },
+    "reasoning_effort": null,
+    "auth_mode": "api_key",
+    "provider": "openai",
+    "endpoint_host": null,
+    "resolved_model": "openai/gpt-6-luna"
+  },
+  "environment": {
+    "stack": "fastapi-latest",
+    "language": "python",
+    "language_version": "3.15.2",
+    "framework": "fastapi",
+    "framework_version": "0.162.6",
+    "image_ref": "ai-benchmark/stack-fastapi-latest-0.162.6:938981b895a89a22",
+    "image_digest": "sha256:f746c9c66f1355fbab736e9ba59083222732056f152a48d40761e6ed2ac23831",
+    "agent_image_ref": "ai-benchmark/fastapi-latest-amp:11004025032ead22",
+    "services": [
+      "postgres"
+    ],
+    "installed_versions": {
+      "language": "3.15.2",
+      "framework": "0.162.6"
+    },
+    "framework_version_changed": false
+  },
+  "tooling": {
+    "mode": "standard",
+    "enabled_tools": [],
+    "mcp_servers": []
+  },
+  "started_at": "2026-11-27T23:43:00.530025Z",
+  "finished_at": "2026-11-27T23:45:51.799654Z",
+  "metrics": {
+    "performance": {
+      "agent_execution_seconds": {
+        "value": 153.369671,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      },
+      "time_to_first_implementation_seconds": {
+        "value": 153.369671,
+        "availability": "available",
+        "source": "derived",
+        "unit": "s",
+        "note": "first agent attempt"
+      },
+      "time_to_all_tests_pass_seconds": {
+        "value": null,
+        "availability": "not_applicable",
+        "source": null,
+        "unit": null,
+        "note": "repair iterations are disabled"
+      },
+      "total_wall_clock_seconds": {
+        "value": 171.26965031586587,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      }
+    },
+    "usage": {
+      "tokens": {
+        "accounting_scheme": "amp",
+        "input_tokens": {
+          "value": 460608,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "input + cache writes + cache reads"
+        },
+        "output_tokens": {
+          "value": 5242,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "cached_input_tokens": {
+          "value": 442368,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "reasoning_tokens": {
+          "value": null,
+          "availability": "unavailable",
+          "source": null,
+          "unit": "tokens",
+          "note": "amp stream JSON does not report reasoning tokens"
+        },
+        "total_tokens": {
+          "value": 465850,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        }
+      },
+      "cost": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": "USD",
+        "note": "amp does not report per-run cost"
+      },
+      "turns": {
+        "value": 14,
+        "availability": "available",
+        "source": "agent_reported",
+        "unit": null,
+        "note": "agent turns"
+      }
+    },
+    "quality": {
+      "tests_passed": {
+        "value": 16,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_failed": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_total": {
+        "value": 16,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "repair_iterations": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "retry_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "manual_intervention_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "code": {
+      "lines_of_code": {
+        "value": 262,
+        "availability": "available",
+        "source": "measured",
+        "unit": "lines",
+        "note": "lines added since the initial state, excluding dependencies and lockfiles"
+      },
+      "files_changed": {
+        "value": 8,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "provider_specific": {}
+  },
+  "workspace_git_commit": "fd391664ed05485eaca6b46489a51fd4c5b3e6b0",
+  "rate_limit_events": [],
+  "log_files": {
+    "agent-stdout": "",
+    "agent-stderr": "",
+    "acceptance-stdout": "",
+    "acceptance-stderr": "",
+    "app": "",
+    "acceptance-junit": "",
+    "container-postgres": "",
+    "container-app": ""
+  },
+  "error": null,
+  "raw": {
+    "session_id": "T-01a21f64-3151-718a-99bb-5690706814a6",
+    "agent_mode": "openai/gpt-6-luna",
+    "assistant_usage": [
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 4650,
+        "cache_read_input_tokens": 22912,
+        "output_tokens": 52,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 251,
+        "cache_read_input_tokens": 27392,
+        "output_tokens": 83,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 313,
+        "cache_read_input_tokens": 27520,
+        "output_tokens": 120,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 351,
+        "cache_read_input_tokens": 27648,
+        "output_tokens": 101,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 234,
+        "cache_read_input_tokens": 27904,
+        "output_tokens": 97,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 231,
+        "cache_read_input_tokens": 28032,
+        "output_tokens": 2450,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 5601,
+        "cache_read_input_tokens": 28160,
+        "output_tokens": 369,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 1021,
+        "cache_read_input_tokens": 33664,
+        "output_tokens": 137,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 390,
+        "cache_read_input_tokens": 34560,
+        "output_tokens": 176,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 338,
+        "cache_read_input_tokens": 34816,
+        "output_tokens": 455,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 2845,
+        "cache_read_input_tokens": 35072,
+        "output_tokens": 140,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 497,
+        "cache_read_input_tokens": 37760,
+        "output_tokens": 446,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 753,
+        "cache_read_input_tokens": 38144,
+        "output_tokens": 510,
+        "service_tier": "standard"
+      },
+      {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 765,
+        "cache_read_input_tokens": 38784,
+        "output_tokens": 106,
+        "service_tier": "standard"
+      }
+    ],
+    "tool_calls": 13,
+    "tool_errors": 0,
+    "errors": [],
+    "result": {
+      "type": "result",
+      "subtype": "success",
+      "duration_ms": 149238,
+      "is_error": false,
+      "num_turns": 14,
+      "result": "Implemented the URL shortener API with PostgreSQL-backed storage, click tracking, and an Alembic migration. `sh start.sh` applies migrations and starts the server on `0.0.0.0:8000`; setup instructions are in the README.\n\nVerified the API against PostgreSQL: creation, duplicate-code conflicts, retrieval, redirects and click counts, listing, invalid and malformed input, and unknown-code responses all passed. Migration rerun, Python compilation, and start-script syntax checks also passed.",
+      "session_id": "T-01a21f64-3151-718a-99bb-5690706814a6"
+    }
+  }
+}
