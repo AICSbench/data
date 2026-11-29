@@ -881,6 +881,9 @@ def test_preview_workflow_runs_from_the_base_branch_only():
         if step.get("name") == "Resolve the pull request and validate run"
     )
     assert "head=${head_repo%%/*}:${head_branch}" in resolve["run"]
+    assert 'if [ "$pr_number" != "$LOCKED_PR_NUMBER" ]' in resolve["run"]
+    assert "echo \"skip=true\"" in resolve["run"]
+    assert "INPUT_PR_NUMBER" not in resolve["env"]
     fallback = next(
         step
         for step in _steps(workflow)
