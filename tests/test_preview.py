@@ -321,6 +321,24 @@ def test_comment_notes_the_live_trim_for_oversized_assets():
     assert "artifact fallback keeps the full site" in body
 
 
+def test_comment_embeds_available_screenshots_only_when_hosted(tmp_path):
+    shots = tmp_path / "pr-screenshots"
+    shots.mkdir()
+    for name in ("leaderboard-before", "leaderboard-after", "run-2"):
+        (shots / f"{name}.png").touch()
+    kwargs = dict(repository="AICSbench/data", pr=53, head_sha=HEAD, site=tmp_path)
+    body = preview.render_comment(state(), metadata(), **kwargs)
+    assert body.count("<img src=") == 3
+    assert f"/pr-screenshots/run-2.png?v={HEAD}" in body
+    assert "/pr-screenshots/run-1.png" not in body
+    fallback = preview.render_comment(
+        state(status="artifact", artifact_url="https://example.test/artifact"),
+        metadata(), **kwargs,
+    )
+    assert "`pr-screenshots/`" in fallback
+    assert "<img src=" not in fallback
+
+
 def test_preview_deploy_trims_oversized_assets():
     text = (WORKFLOWS / "preview.yml").read_text(encoding="utf-8")
     assert "-size +25M" in text

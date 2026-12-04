@@ -43,6 +43,11 @@ a new push.
 - one row per affected run with model/harness, task and version, stack count,
   passed/total, timeouts, and Community/Verified tier;
 - direct links to each run page, the task page, and the compare view;
+- desktop screenshots of the leaderboard at the tested base and prospective
+  merge, and up to six new run detail screenshots, embedded when Cloudflare
+  hosting is available. Without live hosting, open `pr-screenshots/` in the
+  downloadable site artifact. The leaderboard shows verified data only, so
+  community submissions alone may not change it;
 - a manual review checklist and the retention policy.
 
 A `verified-runs.txt`-only PR previews the changed tier with no new bundles;

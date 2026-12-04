@@ -216,6 +216,33 @@ jobs:
             --preview-url "https://pr-${PR_NUMBER}.${PREVIEW_PROJECT}.pages.dev/" \
             --out "$RUNNER_TEMP/preview/preview.json"
 
+      - name: Capture data preview screenshots
+        continue-on-error: true # screenshots supplement the preview, not validation
+        run: |
+          set -euo pipefail
+          metadata="$RUNNER_TEMP/preview/preview.json"
+          if [ "$(jq '.affected_runs | length' "$metadata")" -eq 0 ]; then
+            exit 0
+          fi
+          base="$RUNNER_TEMP/preview-base"
+          mkdir -p "$base/data"
+          git archive HEAD^1 | tar -x -C "$base/data"
+          aicsbench site export --data "$base/data" --out "$base/export" \
+            --base-url "$(jq -r '.preview_url' "$metadata")"
+          (
+            cd web
+            EXPORT_DIR="$base/export" BASE_PATH='' pnpm build
+            pnpm exec playwright install --with-deps chromium
+          )
+          python3 -m http.server 4175 --bind 127.0.0.1 --directory web/build & before=$!
+          python3 -m http.server 4176 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview/site" & after=$!
+          trap 'kill "$before" "$after"' EXIT
+          curl --silent --show-error --fail --retry 5 --retry-connrefused http://127.0.0.1:4175/ -o /dev/null
+          curl --silent --show-error --fail --retry 5 --retry-connrefused http://127.0.0.1:4176/ -o /dev/null
+          NODE_PATH="$PWD/web/node_modules" node .github/scripts/preview-screenshots.cjs \
+            "$metadata" "$RUNNER_TEMP/screenshots"
+          mv "$RUNNER_TEMP/screenshots" "$RUNNER_TEMP/preview/site/pr-screenshots"
+
       - name: Upload the preview build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

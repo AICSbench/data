@@ -507,6 +507,7 @@ jobs:
           python3 .github/scripts/preview.py comment \
             --state "$state" \
             --metadata "$RUNNER_TEMP/preview/preview.json" \
+            --site "$RUNNER_TEMP/preview/site" \
             --repository "$GITHUB_REPOSITORY" \
             --pr "$PR_NUMBER" \
             --head-sha "$HEAD_SHA" \

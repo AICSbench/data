@@ -674,6 +674,7 @@ def render_comment(
     repository: str,
     pr: int,
     head_sha: str,
+    site: Path | None = None,
 ) -> str:
     """One deterministic PR comment for the current preview state."""
     status = str(state.get("status") or "failed")
@@ -811,6 +812,29 @@ def render_comment(
             if summary:
                 lines.append("")
                 lines.append(" · ".join(summary))
+            shots = site / "pr-screenshots" if site is not None else None
+            if shots and all((shots / f"leaderboard-{side}.png").is_file()
+                             for side in ("before", "after")):
+                lines.extend(["", "### Screenshots", ""])
+                if status == "ready":
+                    def image(name: str, label: str) -> str:
+                        url = urljoin(deploy_url, f"pr-screenshots/{name}.png")
+                        return f'<img src="{url}?v={head_sha}" alt="{label}" width="420">'
+
+                    before = image("leaderboard-before", "Leaderboard before")
+                    after = image("leaderboard-after", "Leaderboard after")
+                    lines.extend(["| Leaderboard before (base) | Leaderboard after (PR) |",
+                                  "| --- | --- |", f"| {before} | {after} |"])
+                    new_runs = [(i, run) for i, run in enumerate(runs, 1)
+                                if "new bundle" in run.get("reasons", [])
+                                and (shots / f"run-{i}.png").is_file()]
+                    for i, run in new_runs[:6]:
+                        lines.extend(["", f"New run: {code_span(run.get('run_id'))}", "",
+                                      image(f"run-{i}", "New run detail")])
+                    if len(new_runs) > 6:
+                        lines.extend(["", "More run screenshots are in the validation artifact."])
+                else:
+                    lines.append("Download the artifact above and open `pr-screenshots/` to see the PNGs.")
             compare_path = metadata.get("compare_path")
             if status == "ready" and safe_path(compare_path):
                 lines.append("")
@@ -976,6 +1000,7 @@ def _cmd_comment(args: argparse.Namespace) -> int:
         repository=args.repository,
         pr=args.pr,
         head_sha=args.head_sha,
+        site=args.site,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(body, encoding="utf-8")
@@ -1042,6 +1067,7 @@ def main(argv: list[str] | None = None) -> int:
     comment = sub.add_parser("comment", help="render the single PR comment")
     comment.add_argument("--state", type=Path)
     comment.add_argument("--metadata", type=Path)
+    comment.add_argument("--site", type=Path)
     comment.add_argument("--status")
     comment.add_argument("--reason")
     comment.add_argument("--repository", required=True)
