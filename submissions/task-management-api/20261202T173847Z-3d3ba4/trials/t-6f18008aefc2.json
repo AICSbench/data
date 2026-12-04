@@ -1,0 +1,227 @@
+{
+  "trial_id": "t-6f18008aefc2",
+  "run_id": "20261202T173847Z-3d3ba4",
+  "task_id": "task-management-api",
+  "task_version": "2",
+  "trial_index": 3,
+  "execution_order": 40,
+  "max_repairs": 0,
+  "max_parallel": 1,
+  "status": "passed",
+  "agent": {
+    "name": "codex",
+    "version": "0.167.2",
+    "requested_model": "gpt-6.1-terra",
+    "reported_model": {
+      "value": null,
+      "availability": "unavailable",
+      "source": null,
+      "unit": null,
+      "note": "codex exec does not report the model used"
+    },
+    "reasoning_effort": null,
+    "auth_mode": "subscription",
+    "provider": "openai",
+    "endpoint_host": null,
+    "resolved_model": "gpt-6.1-terra"
+  },
+  "environment": {
+    "stack": "axum",
+    "language": "rust",
+    "language_version": "1.86.0",
+    "framework": "axum",
+    "framework_version": "0.8.4",
+    "image_ref": "rust:1.86.0-bookworm",
+    "image_digest": "sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081",
+    "agent_image_ref": "ai-benchmark/axum-codex:3e11d66c34e7a17d",
+    "services": [
+      "postgres"
+    ],
+    "installed_versions": {
+      "language": "1.86.0",
+      "framework": "0.8.4"
+    },
+    "framework_version_changed": null
+  },
+  "tooling": {
+    "mode": "standard",
+    "enabled_tools": [],
+    "mcp_servers": []
+  },
+  "started_at": "2026-12-02T21:50:28.776407Z",
+  "finished_at": "2026-12-02T21:53:35.768122Z",
+  "metrics": {
+    "performance": {
+      "agent_execution_seconds": {
+        "value": 159.035951,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      },
+      "time_to_first_implementation_seconds": {
+        "value": 159.035951,
+        "availability": "available",
+        "source": "derived",
+        "unit": "s",
+        "note": "first agent attempt"
+      },
+      "time_to_all_tests_pass_seconds": {
+        "value": null,
+        "availability": "not_applicable",
+        "source": null,
+        "unit": null,
+        "note": "repair iterations are disabled"
+      },
+      "total_wall_clock_seconds": {
+        "value": 186.9917450309731,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      }
+    },
+    "usage": {
+      "tokens": {
+        "accounting_scheme": "openai",
+        "input_tokens": {
+          "value": 453284,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes cached input"
+        },
+        "output_tokens": {
+          "value": 5417,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes reasoning output"
+        },
+        "cached_input_tokens": {
+          "value": 442240,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "reasoning_tokens": {
+          "value": 215,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "total_tokens": {
+          "value": 458701,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        }
+      },
+      "cost": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": "USD",
+        "note": "subscription auth: no per-run cost is billed"
+      },
+      "turns": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": null,
+        "note": "codex does not report agentic turns"
+      }
+    },
+    "quality": {
+      "tests_passed": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_failed": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_total": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "repair_iterations": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "retry_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "manual_intervention_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "code": {
+      "lines_of_code": {
+        "value": 4875,
+        "availability": "available",
+        "source": "measured",
+        "unit": "lines",
+        "note": "lines added since the initial state, excluding dependencies and lockfiles"
+      },
+      "files_changed": {
+        "value": 1618,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "provider_specific": {}
+  },
+  "workspace_git_commit": "751144e068805cd852814ecfa59059c603f443b6",
+  "rate_limit_events": [],
+  "log_files": {
+    "agent-stdout": "",
+    "agent-stderr": "",
+    "acceptance-stdout": "",
+    "acceptance-stderr": "",
+    "app": "",
+    "acceptance-junit": "",
+    "container-postgres": "",
+    "container-app": ""
+  },
+  "error": null,
+  "raw": {
+    "thread_id": "01a238bc-e6dd-7961-9bac-6b0467f6de57",
+    "turn_usage": [
+      {
+        "input_tokens": 453284,
+        "cached_input_tokens": 442240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5417,
+        "reasoning_output_tokens": 215
+      }
+    ],
+    "errors": [],
+    "final_message": "Implemented the project and task REST API with PostgreSQL persistence, startup migrations, validation, pagination, filtering, and cascading deletion.\n\nVerified the offline build and exercised CRUD, validation, filtering, and cascade deletion against the configured database. Run it with `sh start.sh` after setting `DATABASE_URL`; see [README.md](/workspace/README.md) for startup details."
+  }
+}

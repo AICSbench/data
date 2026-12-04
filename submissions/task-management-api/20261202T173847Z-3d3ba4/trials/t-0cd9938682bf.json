@@ -1,0 +1,227 @@
+{
+  "trial_id": "t-0cd9938682bf",
+  "run_id": "20261202T173847Z-3d3ba4",
+  "task_id": "task-management-api",
+  "task_version": "2",
+  "trial_index": 15,
+  "execution_order": 17,
+  "max_repairs": 0,
+  "max_parallel": 1,
+  "status": "passed",
+  "agent": {
+    "name": "codex",
+    "version": "0.167.2",
+    "requested_model": "gpt-6.1-terra",
+    "reported_model": {
+      "value": null,
+      "availability": "unavailable",
+      "source": null,
+      "unit": null,
+      "note": "codex exec does not report the model used"
+    },
+    "reasoning_effort": null,
+    "auth_mode": "subscription",
+    "provider": "openai",
+    "endpoint_host": null,
+    "resolved_model": "gpt-6.1-terra"
+  },
+  "environment": {
+    "stack": "laravel-rust",
+    "language": "rust",
+    "language_version": "1.100.1",
+    "framework": "laravel-rust",
+    "framework_version": "0.1.2",
+    "image_ref": "ai-benchmark/stack-laravel-rust:6457e2937d957872",
+    "image_digest": "sha256:9be4193af213ac2014a80b155f6792b423afcf575c334ea05cfdbbcfd6a24e16",
+    "agent_image_ref": "ai-benchmark/laravel-rust-codex:dd1c24014699da7f",
+    "services": [
+      "postgres"
+    ],
+    "installed_versions": {
+      "language": "1.100.1",
+      "framework": "0.1.2"
+    },
+    "framework_version_changed": null
+  },
+  "tooling": {
+    "mode": "standard",
+    "enabled_tools": [],
+    "mcp_servers": []
+  },
+  "started_at": "2026-12-02T18:38:21.120147Z",
+  "finished_at": "2026-12-02T18:41:09.138197Z",
+  "metrics": {
+    "performance": {
+      "agent_execution_seconds": {
+        "value": 155.326087,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      },
+      "time_to_first_implementation_seconds": {
+        "value": 155.326087,
+        "availability": "available",
+        "source": "derived",
+        "unit": "s",
+        "note": "first agent attempt"
+      },
+      "time_to_all_tests_pass_seconds": {
+        "value": null,
+        "availability": "not_applicable",
+        "source": null,
+        "unit": null,
+        "note": "repair iterations are disabled"
+      },
+      "total_wall_clock_seconds": {
+        "value": 168.01807718997588,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      }
+    },
+    "usage": {
+      "tokens": {
+        "accounting_scheme": "openai",
+        "input_tokens": {
+          "value": 774885,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes cached input"
+        },
+        "output_tokens": {
+          "value": 5909,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes reasoning output"
+        },
+        "cached_input_tokens": {
+          "value": 748544,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "reasoning_tokens": {
+          "value": 287,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "total_tokens": {
+          "value": 780794,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        }
+      },
+      "cost": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": "USD",
+        "note": "subscription auth: no per-run cost is billed"
+      },
+      "turns": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": null,
+        "note": "codex does not report agentic turns"
+      }
+    },
+    "quality": {
+      "tests_passed": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_failed": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_total": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "repair_iterations": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "retry_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "manual_intervention_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "code": {
+      "lines_of_code": {
+        "value": 203,
+        "availability": "available",
+        "source": "measured",
+        "unit": "lines",
+        "note": "lines added since the initial state, excluding dependencies and lockfiles"
+      },
+      "files_changed": {
+        "value": 13,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "provider_specific": {}
+  },
+  "workspace_git_commit": "d1ef1a579574995aa2cff37d23bf5413ee68c987",
+  "rate_limit_events": [],
+  "log_files": {
+    "agent-stdout": "",
+    "agent-stderr": "",
+    "acceptance-stdout": "",
+    "acceptance-stderr": "",
+    "app": "",
+    "acceptance-junit": "",
+    "container-postgres": "",
+    "container-app": ""
+  },
+  "error": null,
+  "raw": {
+    "thread_id": "01a2380c-ff2f-7ff3-88be-a2b6eeaf681a",
+    "turn_usage": [
+      {
+        "input_tokens": 774885,
+        "cached_input_tokens": 748544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5909,
+        "reasoning_output_tokens": 287
+      }
+    ],
+    "errors": [],
+    "final_message": "Implemented the project and task REST API with PostgreSQL persistence, migrations, validation, pagination, status filtering, and cascading deletion. The executable [start.sh](/workspace/start.sh) applies pending migrations and starts the prebuilt server; startup instructions are in the [README](/workspace/README.md).\n\nVerified with `cargo test` and HTTP checks against PostgreSQL. Rust formatting could not be checked because `rustfmt` is not installed in the supplied toolchain."
+  }
+}
