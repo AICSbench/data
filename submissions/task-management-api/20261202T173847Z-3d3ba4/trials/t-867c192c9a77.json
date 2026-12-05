@@ -1,0 +1,227 @@
+{
+  "trial_id": "t-867c192c9a77",
+  "run_id": "20261202T173847Z-3d3ba4",
+  "task_id": "task-management-api",
+  "task_version": "2",
+  "trial_index": 11,
+  "execution_order": 69,
+  "max_repairs": 0,
+  "max_parallel": 1,
+  "status": "passed",
+  "agent": {
+    "name": "codex",
+    "version": "0.167.2",
+    "requested_model": "gpt-6.1-terra",
+    "reported_model": {
+      "value": null,
+      "availability": "unavailable",
+      "source": null,
+      "unit": null,
+      "note": "codex exec does not report the model used"
+    },
+    "reasoning_effort": null,
+    "auth_mode": "subscription",
+    "provider": "openai",
+    "endpoint_host": null,
+    "resolved_model": "gpt-6.1-terra"
+  },
+  "environment": {
+    "stack": "spring-boot",
+    "language": "java",
+    "language_version": "21",
+    "framework": "spring-boot",
+    "framework_version": "3.4.5",
+    "image_ref": "maven:3.9.9-eclipse-temurin-21",
+    "image_digest": "sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e",
+    "agent_image_ref": "ai-benchmark/spring-boot-codex:2184c83c2dc7b8ee",
+    "services": [
+      "postgres"
+    ],
+    "installed_versions": {
+      "language": "21.0.7",
+      "framework": "3.4.5"
+    },
+    "framework_version_changed": null
+  },
+  "tooling": {
+    "mode": "standard",
+    "enabled_tools": [],
+    "mcp_servers": []
+  },
+  "started_at": "2026-12-02T23:21:58.149031Z",
+  "finished_at": "2026-12-02T23:25:01.562560Z",
+  "metrics": {
+    "performance": {
+      "agent_execution_seconds": {
+        "value": 154.842609,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      },
+      "time_to_first_implementation_seconds": {
+        "value": 154.842609,
+        "availability": "available",
+        "source": "derived",
+        "unit": "s",
+        "note": "first agent attempt"
+      },
+      "time_to_all_tests_pass_seconds": {
+        "value": null,
+        "availability": "not_applicable",
+        "source": null,
+        "unit": null,
+        "note": "repair iterations are disabled"
+      },
+      "total_wall_clock_seconds": {
+        "value": 183.41355279897107,
+        "availability": "available",
+        "source": "measured",
+        "unit": "s",
+        "note": null
+      }
+    },
+    "usage": {
+      "tokens": {
+        "accounting_scheme": "openai",
+        "input_tokens": {
+          "value": 367251,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes cached input"
+        },
+        "output_tokens": {
+          "value": 5633,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": "includes reasoning output"
+        },
+        "cached_input_tokens": {
+          "value": 353792,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "reasoning_tokens": {
+          "value": 234,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        },
+        "total_tokens": {
+          "value": 372884,
+          "availability": "available",
+          "source": "agent_reported",
+          "unit": "tokens",
+          "note": null
+        }
+      },
+      "cost": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": "USD",
+        "note": "subscription auth: no per-run cost is billed"
+      },
+      "turns": {
+        "value": null,
+        "availability": "unavailable",
+        "source": null,
+        "unit": null,
+        "note": "codex does not report agentic turns"
+      }
+    },
+    "quality": {
+      "tests_passed": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_failed": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "tests_total": {
+        "value": 53,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "repair_iterations": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "retry_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      },
+      "manual_intervention_count": {
+        "value": 0,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "code": {
+      "lines_of_code": {
+        "value": 154,
+        "availability": "available",
+        "source": "measured",
+        "unit": "lines",
+        "note": "lines added since the initial state, excluding dependencies and lockfiles"
+      },
+      "files_changed": {
+        "value": 23,
+        "availability": "available",
+        "source": "measured",
+        "unit": null,
+        "note": null
+      }
+    },
+    "provider_specific": {}
+  },
+  "workspace_git_commit": "ac0a7994d5ab1fb6f2861d901a6688e725694975",
+  "rate_limit_events": [],
+  "log_files": {
+    "agent-stdout": "",
+    "agent-stderr": "",
+    "acceptance-stdout": "",
+    "acceptance-stderr": "",
+    "app": "",
+    "acceptance-junit": "",
+    "container-postgres": "",
+    "container-app": ""
+  },
+  "error": null,
+  "raw": {
+    "thread_id": "01a23910-a54b-7d60-ba0b-358c1948b9e0",
+    "turn_usage": [
+      {
+        "input_tokens": 367251,
+        "cached_input_tokens": 353792,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5633,
+        "reasoning_output_tokens": 234
+      }
+    ],
+    "errors": [],
+    "final_message": "Implemented the project and task REST API with PostgreSQL persistence, Flyway migrations, validation, pagination, status filtering, and cascading project deletion.\n\nThe application builds offline and starts with `sh start.sh`. Verified HTTP creation, validation, updates, filtering, deletion, and persistence across a server restart. Startup instructions are in [README.md](/workspace/README.md)."
+  }
+}
