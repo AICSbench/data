@@ -1,0 +1,172 @@
+{
+  "run_id": "20261125T064303Z-471b19",
+  "created_at": "2026-11-25T06:43:03.130408Z",
+  "platform_version": "0.1.0",
+  "platform_git_commit": "1a374c5506d2e89194a6e513c67e46599e1d7367",
+  "seed": 1664352730,
+  "auth_mode": "subscription",
+  "experiment": {
+    "task": "url-shortener-api",
+    "agents": [
+      {
+        "agent": "commandcode",
+        "model": "inclusionai/ling-3.1-flash",
+        "reasoning_effort": null,
+        "options": {},
+        "auth": null,
+        "endpoint": null
+      }
+    ],
+    "stacks": [
+      "fastapi-latest",
+      "laravel",
+      "laravel13-boost",
+      "express-latest",
+      "rails",
+      "go-chi",
+      "spring-boot",
+      "aspnet-core",
+      "axum",
+      "nestjs"
+    ],
+    "trials": 5,
+    "tooling": {
+      "mode": "standard",
+      "enabled_tools": [],
+      "mcp_servers": []
+    },
+    "auth_mode": "subscription",
+    "timeouts": null,
+    "randomize_order": true,
+    "seed": 1664352730,
+    "max_parallel": 3,
+    "max_repairs": 0,
+    "stop_on_infra_error": false,
+    "labels": {}
+  },
+  "task_snapshot": {
+    "id": "url-shortener-api",
+    "name": "URL Shortener API",
+    "version": "1",
+    "description": "Build a persistent URL shortener with click tracking.",
+    "functional_requirements": [
+      "POST /links accepts JSON {\"url\": \"https://...\", \"code\": \"optional-code\"}. The url is required and must be an absolute http or https URL with a host. A custom code is optional; when omitted, generate a unique code. Codes contain 4 to 20 ASCII letters, digits, hyphens or underscores.",
+      "POST /links returns 201 JSON {\"code\": string, \"url\": string, \"clicks\": 0}. Return the submitted URL unchanged. A duplicate custom code returns 409 JSON with an error field.",
+      "GET /links/{code} returns 200 JSON {\"code\": string, \"url\": string, \"clicks\": integer}. Unknown codes return 404 JSON with an error field.",
+      "GET /r/{code} returns 302 with Location equal to the stored URL and increments clicks exactly once. Unknown codes return 404 JSON with an error field.",
+      "GET /links lists links in ascending creation order as 200 JSON {\"items\": [...], \"total\": integer}. Each item has the same fields as GET /links/{code}.",
+      "Malformed JSON, invalid or missing url, and invalid code return 422 JSON with an error field."
+    ],
+    "technical_requirements": [
+      "Use the provided relational database and framework's idiomatic persistence layer. Read database settings from the environment; do not hard-code credentials.",
+      "Data and click counts must survive a server restart.",
+      "Provide an executable start.sh in the project root. `sh start.sh` must apply pending migrations and then serve the API in the foreground on 0.0.0.0:8000. Install dependencies while you work, not in start.sh.",
+      "Include a README section explaining how to start the server."
+    ],
+    "initial_state": {
+      "mode": "build_from_scratch",
+      "template": null
+    },
+    "prompt_template": "You are implementing \"$task_name\" using $framework $framework_version on\n$language $language_version. The project lives in the current directory\n($workdir), which may contain a stack-provided starter project.\n\n$description\n\nFunctional requirements:\n$functional_requirements\n\nTechnical requirements:\n$technical_requirements\n\nEnvironment:\n$environment_notes\n\nWhen you are done, the API will be started with `sh start.sh` and checked by\nan automated HTTP test suite against exactly the requirements above.\nWork autonomously until the implementation is complete. Do not ask questions.",
+    "supported_stacks": [
+      "fastapi",
+      "fastapi-latest",
+      "laravel",
+      "laravel13-boost",
+      "express",
+      "express-latest",
+      "rails",
+      "go-chi",
+      "spring-boot",
+      "aspnet-core",
+      "axum",
+      "nestjs"
+    ],
+    "acceptance_tests": {
+      "suite": "acceptance",
+      "image": null,
+      "command": [
+        "pytest",
+        "-q",
+        "/acceptance",
+        "--junitxml=/results/junit.xml"
+      ],
+      "results_file": "junit.xml",
+      "completed_exit_codes": [
+        0,
+        1
+      ],
+      "app_start_command": [
+        "sh",
+        "start.sh"
+      ],
+      "app_port": 8000,
+      "result_format": "junit"
+    },
+    "timeouts": {
+      "setup_seconds": 600,
+      "agent_seconds": 1800,
+      "tests_seconds": 600
+    },
+    "default_trials": 3,
+    "extension_phases": []
+  },
+  "trial_ids": [
+    "t-d2bd2015338f",
+    "t-136dd3a25754",
+    "t-e555e51f8c79",
+    "t-17a45e16f2f4",
+    "t-c07f1e4847ec",
+    "t-70d7ec087075",
+    "t-aed8131c66ec",
+    "t-a808009caf86",
+    "t-317b882350ca",
+    "t-6bef877b20a5",
+    "t-1f81906103af",
+    "t-4d27efc5cedc",
+    "t-ecd5f2753db4",
+    "t-613498c19a81",
+    "t-8572608481d6",
+    "t-9da702a5ea6d",
+    "t-f781ae666d62",
+    "t-678dce75f583",
+    "t-c84788974e6a",
+    "t-e2a60c13a578",
+    "t-527298787c31",
+    "t-691cbdb30afa",
+    "t-27a2c273452a",
+    "t-e5ec78b6e98d",
+    "t-07c06c12906f",
+    "t-518a4adf545d",
+    "t-c7ab6bf97eda",
+    "t-8cc62a1e6fef",
+    "t-ced6a038b20a",
+    "t-c1aa5dbd0941",
+    "t-dbbe55b8822e",
+    "t-e747d7708fcc",
+    "t-da5b0abb5579",
+    "t-9d8a9f6bcdbb",
+    "t-1e4fbffff396",
+    "t-9edc4183e2db",
+    "t-b365dfcf355f",
+    "t-0ee20dd8dedd",
+    "t-fa4892364c30",
+    "t-facbf77871b7",
+    "t-bdd421b7ea34",
+    "t-eab3d4b88aca",
+    "t-80bec2d23c22",
+    "t-4a1baefbb47e",
+    "t-0c848db0d352",
+    "t-59643dca7653",
+    "t-c4dcf440a660",
+    "t-f1f9ab472909",
+    "t-38bbd486d765",
+    "t-82c51c1c616a"
+  ],
+  "host": {
+    "platform": "Linux-6.17.0-1019-oracle-aarch64-with-glibc2.39",
+    "python": "3.12.3",
+    "machine": "aarch64"
+  },
+  "acceptance_suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+}

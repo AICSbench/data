@@ -1,7 +1,13 @@
 {
-  "runs": 4,
-  "trials": 461,
+  "runs": 7,
+  "trials": 671,
   "tasks": [
+    {
+      "id": "task-management-api",
+      "version": "2",
+      "name": "Task Management REST API",
+      "description": "Build a JSON REST API for managing projects and the tasks inside them, persisted in the provided relational database."
+    },
     {
       "id": "url-shortener-api",
       "version": "1",

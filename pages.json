@@ -8,6 +8,166 @@
       "params": {},
       "sections": [
         {
+          "heading": "By harness + model · stack axum · Task Management REST API · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack go-chi · Task Management REST API · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack laravel-rust · Task Management REST API · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack spring-boot · Task Management REST API · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack axum · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · stack express · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -136,6 +296,38 @@
           "matrix": null
         },
         {
+          "heading": "By harness + model · stack go-chi · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · stack laravel · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -162,6 +354,38 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.85
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack laravel-rust · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -198,9 +422,45 @@
           ],
           "refused": null,
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack spring-boot · URL Shortener API · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
         }
       ],
       "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        },
         {
           "path": "/tasks/url-shortener-api/",
           "label": "URL Shortener API"
@@ -216,6 +476,18 @@
         {
           "path": "/methodology/",
           "label": "Methodology"
+        },
+        {
+          "path": "/runs/20261125t064303z-471b19-a2cead37/",
+          "label": "Run 20261125T064303Z-471b19"
+        },
+        {
+          "path": "/runs/20261202t173847z-3d3ba4-093e9e98/",
+          "label": "Run 20261202T173847Z-3d3ba4"
+        },
+        {
+          "path": "/runs/20261202t135328z-81855d-95eeec3f/",
+          "label": "Run 20261202T135328Z-81855d"
         },
         {
           "path": "/runs/20261127t223623z-cfec11-71f880a7/",
@@ -243,6 +515,72 @@
       "params": {},
       "sections": [
         {
+          "heading": "Harness + model across tasks · stack axum",
+          "fixed": {
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [],
+          "refused": null,
+          "matrix": {
+            "columns": [
+              {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
+                "task": "url-shortener-api",
+                "task_version": "1",
+                "path": "/tasks/url-shortener-api/",
+                "refused": null
+              }
+            ],
+            "rows": [
+              {
+                "value": "codex + gpt-6.1-terra",
+                "cells": [
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 197.6201466,
+                    "stdev_seconds": 36.93816753226735,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  },
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 183.09054975,
+                    "stdev_seconds": 31.522352114630042,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  }
+                ],
+                "overall": {
+                  "success_rate": 1.0,
+                  "covered": 2,
+                  "columns": 2,
+                  "mean_rank": 1.0,
+                  "complete": true
+                }
+              }
+            ]
+          }
+        },
+        {
           "heading": "Harness + model across tasks · stack express",
           "fixed": {
             "stack": "express"
@@ -254,6 +592,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -264,6 +608,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -281,9 +626,9 @@
                 "overall": {
                   "success_rate": 0.9,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
                   "mean_rank": 1.0,
-                  "complete": true
+                  "complete": false
                 }
               }
             ]
@@ -301,6 +646,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -311,6 +662,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -328,9 +680,9 @@
                 "overall": {
                   "success_rate": 1.0,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
                   "mean_rank": 1.0,
-                  "complete": true
+                  "complete": false
                 }
               }
             ]
@@ -348,6 +700,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -358,6 +716,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -375,9 +734,9 @@
                 "overall": {
                   "success_rate": 0.65,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
                   "mean_rank": 1.0,
-                  "complete": true
+                  "complete": false
                 }
               }
             ]
@@ -395,6 +754,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -405,6 +770,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -422,7 +788,73 @@
                 "overall": {
                   "success_rate": 0.65,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
+                  "mean_rank": 1.0,
+                  "complete": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Harness + model across tasks · stack go-chi",
+          "fixed": {
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [],
+          "refused": null,
+          "matrix": {
+            "columns": [
+              {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
+                "task": "url-shortener-api",
+                "task_version": "1",
+                "path": "/tasks/url-shortener-api/",
+                "refused": null
+              }
+            ],
+            "rows": [
+              {
+                "value": "codex + gpt-6.1-terra",
+                "cells": [
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 165.77678065,
+                    "stdev_seconds": 21.136821773065357,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  },
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 121.75340235,
+                    "stdev_seconds": 7.8190015379023015,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  }
+                ],
+                "overall": {
+                  "success_rate": 1.0,
+                  "covered": 2,
+                  "columns": 2,
                   "mean_rank": 1.0,
                   "complete": true
                 }
@@ -442,6 +874,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -452,6 +890,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -469,7 +908,73 @@
                 "overall": {
                   "success_rate": 0.85,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
+                  "mean_rank": 1.0,
+                  "complete": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Harness + model across tasks · stack laravel-rust",
+          "fixed": {
+            "stack": "laravel-rust"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [],
+          "refused": null,
+          "matrix": {
+            "columns": [
+              {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
+                "task": "url-shortener-api",
+                "task_version": "1",
+                "path": "/tasks/url-shortener-api/",
+                "refused": null
+              }
+            ],
+            "rows": [
+              {
+                "value": "codex + gpt-6.1-terra",
+                "cells": [
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 178.04764245,
+                    "stdev_seconds": 30.560959893437914,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  },
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 166.30051405,
+                    "stdev_seconds": 20.39139625027005,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  }
+                ],
+                "overall": {
+                  "success_rate": 1.0,
+                  "covered": 2,
+                  "columns": 2,
                   "mean_rank": 1.0,
                   "complete": true
                 }
@@ -489,6 +994,12 @@
           "matrix": {
             "columns": [
               {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
                 "task": "url-shortener-api",
                 "task_version": "1",
                 "path": "/tasks/url-shortener-api/",
@@ -499,6 +1010,7 @@
               {
                 "value": "codex + gpt-6-luna",
                 "cells": [
+                  null,
                   {
                     "value": "codex + gpt-6-luna",
                     "trials": 20,
@@ -516,7 +1028,73 @@
                 "overall": {
                   "success_rate": 0.75,
                   "covered": 1,
-                  "columns": 1,
+                  "columns": 2,
+                  "mean_rank": 1.0,
+                  "complete": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Harness + model across tasks · stack spring-boot",
+          "fixed": {
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [],
+          "refused": null,
+          "matrix": {
+            "columns": [
+              {
+                "task": "task-management-api",
+                "task_version": "2",
+                "path": "/tasks/task-management-api/",
+                "refused": null
+              },
+              {
+                "task": "url-shortener-api",
+                "task_version": "1",
+                "path": "/tasks/url-shortener-api/",
+                "refused": null
+              }
+            ],
+            "rows": [
+              {
+                "value": "codex + gpt-6.1-terra",
+                "cells": [
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 147.10219845,
+                    "stdev_seconds": 13.842444790268308,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  },
+                  {
+                    "value": "codex + gpt-6.1-terra",
+                    "trials": 20,
+                    "passed": 20,
+                    "rate_limited": 0,
+                    "timed": 20,
+                    "mean_seconds": 127.2121533,
+                    "stdev_seconds": 9.137815314000196,
+                    "mean_cost_usd": null,
+                    "cost_samples": 0,
+                    "low_confidence": false,
+                    "success_rate": 1.0
+                  }
+                ],
+                "overall": {
+                  "success_rate": 1.0,
+                  "covered": 2,
+                  "columns": 2,
                   "mean_rank": 1.0,
                   "complete": true
                 }
@@ -526,6 +1104,10 @@
         }
       ],
       "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        },
         {
           "path": "/tasks/url-shortener-api/",
           "label": "URL Shortener API"
@@ -551,6 +1133,1009 @@
       "links": []
     },
     {
+      "path": "/tasks/task-management-api/",
+      "kind": "task",
+      "title": "Task Management REST API",
+      "description": "Build a JSON REST API for managing projects and the tasks inside them, persisted in the provided relational database.",
+      "params": {
+        "task": "task-management-api"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · stack axum · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack go-chi · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack laravel-rust · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack spring-boot · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness codex · model gpt-6.1-terra · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "harness": "codex",
+            "model": "gpt-6.1-terra"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/harnesses/codex/",
+          "label": "Harness codex"
+        },
+        {
+          "path": "/tasks/task-management-api/models/gpt-6.1-terra/",
+          "label": "Model gpt-6.1-terra"
+        },
+        {
+          "path": "/tasks/task-management-api/stacks/axum/",
+          "label": "Stack axum"
+        },
+        {
+          "path": "/tasks/task-management-api/stacks/go-chi/",
+          "label": "Stack go-chi"
+        },
+        {
+          "path": "/tasks/task-management-api/stacks/laravel-rust/",
+          "label": "Stack laravel-rust"
+        },
+        {
+          "path": "/tasks/task-management-api/stacks/spring-boot/",
+          "label": "Stack spring-boot"
+        },
+        {
+          "path": "/runs/20261202t173847z-3d3ba4-093e9e98/",
+          "label": "Run 20261202T173847Z-3d3ba4"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/harnesses/codex/",
+      "kind": "harness",
+      "title": "Harness codex on Task Management REST API",
+      "description": "Results of harness codex on the Task Management REST API task, by model, by stack and by harness version.",
+      "params": {
+        "task": "task-management-api",
+        "harness": "codex"
+      },
+      "sections": [
+        {
+          "heading": "By model · stack axum · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "axum"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack go-chi · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "go-chi"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack laravel-rust · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "laravel-rust"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack spring-boot · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "spring-boot"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · model gpt-6.1-terra · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "model": "gpt-6.1-terra"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack axum · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "model": "gpt-6.1-terra",
+            "stack": "axum"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack go-chi · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "model": "gpt-6.1-terra",
+            "stack": "go-chi"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack laravel-rust · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "model": "gpt-6.1-terra",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack spring-boot · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "model": "gpt-6.1-terra",
+            "stack": "spring-boot"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/models/gpt-6.1-terra/",
+      "kind": "model",
+      "title": "Model gpt-6.1-terra on Task Management REST API",
+      "description": "Results of model gpt-6.1-terra on the Task Management REST API task, by harness and by stack.",
+      "params": {
+        "task": "task-management-api",
+        "model": "gpt-6.1-terra"
+      },
+      "sections": [
+        {
+          "heading": "By harness · stack axum · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "axum"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack go-chi · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "go-chi"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack laravel-rust · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "laravel-rust"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack spring-boot · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "stack": "spring-boot"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness codex · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b",
+            "harness": "codex"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/stacks/axum/",
+      "kind": "stack",
+      "title": "Stack axum on Task Management REST API",
+      "description": "Results of stack axum on the Task Management REST API task, by harness + model.",
+      "params": {
+        "task": "task-management-api",
+        "stack": "axum"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 197.6201466,
+              "stdev_seconds": 36.93816753226735,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/stacks/go-chi/",
+      "kind": "stack",
+      "title": "Stack go-chi on Task Management REST API",
+      "description": "Results of stack go-chi on the Task Management REST API task, by harness + model.",
+      "params": {
+        "task": "task-management-api",
+        "stack": "go-chi"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 165.77678065,
+              "stdev_seconds": 21.136821773065357,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/stacks/laravel-rust/",
+      "kind": "stack",
+      "title": "Stack laravel-rust on Task Management REST API",
+      "description": "Results of stack laravel-rust on the Task Management REST API task, by harness + model.",
+      "params": {
+        "task": "task-management-api",
+        "stack": "laravel-rust"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 178.04764245,
+              "stdev_seconds": 30.560959893437914,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/task-management-api/stacks/spring-boot/",
+      "kind": "stack",
+      "title": "Stack spring-boot on Task Management REST API",
+      "description": "Results of stack spring-boot on the Task Management REST API task, by harness + model.",
+      "params": {
+        "task": "task-management-api",
+        "stack": "spring-boot"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · version 2",
+          "fixed": {
+            "task": "task-management-api",
+            "task_version": "2",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "bdb9517ac7138804403bef6c0ea36941de29d5cb1fb51a33448f6360c556d20b"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 147.10219845,
+              "stdev_seconds": 13.842444790268308,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
+        }
+      ]
+    },
+    {
       "path": "/tasks/url-shortener-api/",
       "kind": "task",
       "title": "URL Shortener API",
@@ -559,6 +2144,38 @@
         "task": "url-shortener-api"
       },
       "sections": [
+        {
+          "heading": "By harness + model · stack axum · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
         {
           "heading": "By harness + model · stack express · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
@@ -688,6 +2305,38 @@
           "matrix": null
         },
         {
+          "heading": "By harness + model · stack go-chi · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · stack laravel · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -720,6 +2369,38 @@
           "matrix": null
         },
         {
+          "heading": "By harness + model · stack laravel-rust · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · stack laravel13-boost · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -746,6 +2427,38 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.75
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack spring-boot · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -844,6 +2557,78 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.75
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness codex · model gpt-6.1-terra · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "harness": "codex",
+            "model": "gpt-6.1-terra"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -1518,6 +3303,336 @@
           ],
           "refused": null,
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack aspnet-core · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "aspnet-core"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack axum · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack express-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "express-latest"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack fastapi-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "fastapi-latest"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack go-chi · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack laravel · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack laravel13-boost · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel13-boost"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack nestjs · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "nestjs"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack rails · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "rails"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · stack spring-boot · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness commandcode · model inclusionai/ling-3.1-flash · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "harness": "commandcode",
+            "model": "inclusionai/ling-3.1-flash"
+          },
+          "by": "stack",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "express-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 445.7297564,
+              "stdev_seconds": 65.8721886352753,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "fastapi-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 495.975556,
+              "stdev_seconds": 48.05220927862523,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 633.6202274,
+              "stdev_seconds": 47.59363568217044,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "rails",
+              "trials": 5,
+              "passed": 1,
+              "rate_limited": 0,
+              "timed": 1,
+              "mean_seconds": 718.087486,
+              "stdev_seconds": null,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.2
+            },
+            {
+              "value": "aspnet-core",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 887.970807,
+              "stdev_seconds": 124.85005964912766,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel",
+              "trials": 5,
+              "passed": 4,
+              "rate_limited": 0,
+              "timed": 4,
+              "mean_seconds": 964.9473672500001,
+              "stdev_seconds": 185.3002762912901,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.8
+            },
+            {
+              "value": "spring-boot",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1023.1292562,
+              "stdev_seconds": 81.219168044271,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1057.077013,
+              "stdev_seconds": 225.24852689561033,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel13-boost",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1105.7160772,
+              "stdev_seconds": 214.9478707921323,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "nestjs",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1193.6491886,
+              "stdev_seconds": 304.4126799884762,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
         }
       ],
       "links": [
@@ -1536,6 +3651,14 @@
         {
           "path": "/tasks/url-shortener-api/models/gpt-6-luna/",
           "label": "Model gpt-6-luna"
+        },
+        {
+          "path": "/tasks/url-shortener-api/models/gpt-6.1-terra/",
+          "label": "Model gpt-6.1-terra"
+        },
+        {
+          "path": "/tasks/url-shortener-api/models/inclusionai-ling-3.1-flash-f74476b1/",
+          "label": "Model inclusionai/ling-3.1-flash"
         },
         {
           "path": "/tasks/url-shortener-api/models/openai-gpt-6-luna-e5d07697/",
@@ -1578,6 +3701,10 @@
           "label": "Stack laravel"
         },
         {
+          "path": "/tasks/url-shortener-api/stacks/laravel-rust/",
+          "label": "Stack laravel-rust"
+        },
+        {
           "path": "/tasks/url-shortener-api/stacks/laravel13-boost/",
           "label": "Stack laravel13-boost"
         },
@@ -1606,8 +3733,16 @@
           "label": "Run 20261121T161619Z-32b16d"
         },
         {
+          "path": "/runs/20261125t064303z-471b19-a2cead37/",
+          "label": "Run 20261125T064303Z-471b19"
+        },
+        {
           "path": "/runs/20261127t223623z-cfec11-71f880a7/",
           "label": "Run 20261127T223623Z-cfec11"
+        },
+        {
+          "path": "/runs/20261202t135328z-81855d-95eeec3f/",
+          "label": "Run 20261202T135328Z-81855d"
         }
       ]
     },
@@ -2049,6 +4184,38 @@
       },
       "sections": [
         {
+          "heading": "By model · stack axum · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By model · stack express · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -2177,6 +4344,38 @@
           "matrix": null
         },
         {
+          "heading": "By model · stack go-chi · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By model · stack laravel · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -2209,6 +4408,38 @@
           "matrix": null
         },
         {
+          "heading": "By model · stack laravel-rust · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel-rust"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By model · stack laravel13-boost · version 1 · auth mode subscription · max parallel 1",
           "fixed": {
             "task": "url-shortener-api",
@@ -2235,6 +4466,38 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.75
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack spring-boot · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -2332,6 +4595,77 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.75
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · model gpt-6.1-terra · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "gpt-6.1-terra"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -2530,6 +4864,138 @@
               "cost_samples": 0,
               "low_confidence": false,
               "success_rate": 0.75
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack axum · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "gpt-6.1-terra",
+            "stack": "axum"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack go-chi · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "gpt-6.1-terra",
+            "stack": "go-chi"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack laravel-rust · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "gpt-6.1-terra",
+            "stack": "laravel-rust"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model gpt-6.1-terra · stack spring-boot · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "gpt-6.1-terra",
+            "stack": "spring-boot"
+          },
+          "by": "harness_version",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex 0.167.2",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
             }
           ],
           "refused": null,
@@ -3436,6 +5902,665 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By model · stack aspnet-core · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "aspnet-core"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 887.970807,
+              "stdev_seconds": 124.85005964912766,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack axum · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1057.077013,
+              "stdev_seconds": 225.24852689561033,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack express-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "express-latest"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 445.7297564,
+              "stdev_seconds": 65.8721886352753,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack fastapi-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "fastapi-latest"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 495.975556,
+              "stdev_seconds": 48.05220927862523,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack go-chi · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 633.6202274,
+              "stdev_seconds": 47.59363568217044,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack laravel · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 4,
+              "rate_limited": 0,
+              "timed": 4,
+              "mean_seconds": 964.9473672500001,
+              "stdev_seconds": 185.3002762912901,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.8
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack laravel13-boost · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel13-boost"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1105.7160772,
+              "stdev_seconds": 214.9478707921323,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack nestjs · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "nestjs"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1193.6491886,
+              "stdev_seconds": 304.4126799884762,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack rails · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "rails"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 1,
+              "rate_limited": 0,
+              "timed": 1,
+              "mean_seconds": 718.087486,
+              "stdev_seconds": null,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.2
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By model · stack spring-boot · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "model",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "inclusionai/ling-3.1-flash",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1023.1292562,
+              "stdev_seconds": 81.219168044271,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · model inclusionai/ling-3.1-flash · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash"
+          },
+          "by": "stack",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "express-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 445.7297564,
+              "stdev_seconds": 65.8721886352753,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "fastapi-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 495.975556,
+              "stdev_seconds": 48.05220927862523,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 633.6202274,
+              "stdev_seconds": 47.59363568217044,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "rails",
+              "trials": 5,
+              "passed": 1,
+              "rate_limited": 0,
+              "timed": 1,
+              "mean_seconds": 718.087486,
+              "stdev_seconds": null,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.2
+            },
+            {
+              "value": "aspnet-core",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 887.970807,
+              "stdev_seconds": 124.85005964912766,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel",
+              "trials": 5,
+              "passed": 4,
+              "rate_limited": 0,
+              "timed": 4,
+              "mean_seconds": 964.9473672500001,
+              "stdev_seconds": 185.3002762912901,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.8
+            },
+            {
+              "value": "spring-boot",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1023.1292562,
+              "stdev_seconds": 81.219168044271,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1057.077013,
+              "stdev_seconds": 225.24852689561033,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel13-boost",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1105.7160772,
+              "stdev_seconds": 214.9478707921323,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "nestjs",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1193.6491886,
+              "stdev_seconds": 304.4126799884762,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack aspnet-core · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "aspnet-core"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack axum · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "axum"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack express-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "express-latest"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack fastapi-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "fastapi-latest"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack go-chi · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "go-chi"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack laravel · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "laravel"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack laravel13-boost · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "laravel13-boost"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack nestjs · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "nestjs"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack rails · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "rails"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness version · model inclusionai/ling-3.1-flash · stack spring-boot · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "model": "inclusionai/ling-3.1-flash",
+            "stack": "spring-boot"
+          },
+          "by": "harness_version",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -3802,6 +6927,570 @@
               "mean_cost_usd": null,
               "cost_samples": 0,
               "low_confidence": true,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/url-shortener-api/",
+          "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/url-shortener-api/models/gpt-6.1-terra/",
+      "kind": "model",
+      "title": "Model gpt-6.1-terra on URL Shortener API",
+      "description": "Results of model gpt-6.1-terra on the URL Shortener API task, by harness and by stack.",
+      "params": {
+        "task": "url-shortener-api",
+        "model": "gpt-6.1-terra"
+      },
+      "sections": [
+        {
+          "heading": "By harness · stack axum · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack go-chi · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack laravel-rust · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel-rust"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack spring-boot · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "harness",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness codex · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "harness": "codex"
+          },
+          "by": "stack",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "go-chi",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "spring-boot",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel-rust",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/url-shortener-api/",
+          "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/url-shortener-api/models/inclusionai-ling-3.1-flash-f74476b1/",
+      "kind": "model",
+      "title": "Model inclusionai/ling-3.1-flash on URL Shortener API",
+      "description": "Results of model inclusionai/ling-3.1-flash on the URL Shortener API task, by harness and by stack.",
+      "params": {
+        "task": "url-shortener-api",
+        "model": "inclusionai/ling-3.1-flash"
+      },
+      "sections": [
+        {
+          "heading": "By harness · stack aspnet-core · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "aspnet-core"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack axum · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "axum"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack express-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "express-latest"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack fastapi-latest · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "fastapi-latest"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack go-chi · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "go-chi"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack laravel · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack laravel13-boost · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "laravel13-boost"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack nestjs · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "nestjs"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack rails · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "rails"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness · stack spring-boot · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "stack": "spring-boot"
+          },
+          "by": "harness",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By stack · harness commandcode · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44",
+            "harness": "commandcode"
+          },
+          "by": "stack",
+          "verified_only": false,
+          "rows": [
+            {
+              "value": "express-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 445.7297564,
+              "stdev_seconds": 65.8721886352753,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "fastapi-latest",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 495.975556,
+              "stdev_seconds": 48.05220927862523,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "go-chi",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 633.6202274,
+              "stdev_seconds": 47.59363568217044,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "rails",
+              "trials": 5,
+              "passed": 1,
+              "rate_limited": 0,
+              "timed": 1,
+              "mean_seconds": 718.087486,
+              "stdev_seconds": null,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.2
+            },
+            {
+              "value": "aspnet-core",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 887.970807,
+              "stdev_seconds": 124.85005964912766,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel",
+              "trials": 5,
+              "passed": 4,
+              "rate_limited": 0,
+              "timed": 4,
+              "mean_seconds": 964.9473672500001,
+              "stdev_seconds": 185.3002762912901,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 0.8
+            },
+            {
+              "value": "spring-boot",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1023.1292562,
+              "stdev_seconds": 81.219168044271,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "axum",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1057.077013,
+              "stdev_seconds": 225.24852689561033,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "laravel13-boost",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1105.7160772,
+              "stdev_seconds": 214.9478707921323,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            },
+            {
+              "value": "nestjs",
+              "trials": 5,
+              "passed": 5,
+              "rate_limited": 0,
+              "timed": 5,
+              "mean_seconds": 1193.6491886,
+              "stdev_seconds": 304.4126799884762,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
               "success_rate": 1.0
             }
           ],
@@ -4513,6 +8202,23 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -4533,6 +8239,37 @@
       },
       "sections": [
         {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 183.09054975,
+              "stdev_seconds": 31.522352114630042,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1 · community results",
           "fixed": {
             "task": "url-shortener-api",
@@ -4541,6 +8278,23 @@
             "auth_mode": "subscription",
             "max_repairs": "0",
             "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
             "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
           },
           "by": "harness_model",
@@ -4711,6 +8465,23 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -4874,6 +8645,23 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -4893,6 +8681,37 @@
         "stack": "go-chi"
       },
       "sections": [
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 121.75340235,
+              "stdev_seconds": 7.8190015379023015,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
         {
           "heading": "By harness + model · version 1 · auth mode api_key · max parallel 3 · community results",
           "fixed": {
@@ -4933,6 +8752,23 @@
             "auth_mode": "subscription",
             "max_repairs": "0",
             "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
             "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
           },
           "by": "harness_model",
@@ -5037,6 +8873,72 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        }
+      ],
+      "links": [
+        {
+          "path": "/tasks/url-shortener-api/",
+          "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
+      "path": "/tasks/url-shortener-api/stacks/laravel-rust/",
+      "kind": "stack",
+      "title": "Stack laravel-rust on URL Shortener API",
+      "description": "Results of stack laravel-rust on the URL Shortener API task, by harness + model.",
+      "params": {
+        "task": "url-shortener-api",
+        "stack": "laravel-rust"
+      },
+      "sections": [
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 166.30051405,
+              "stdev_seconds": 20.39139625027005,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
         }
       ],
       "links": [
@@ -5103,6 +9005,23 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -5131,6 +9050,23 @@
             "auth_mode": "subscription",
             "max_repairs": "0",
             "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
             "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
           },
           "by": "harness_model",
@@ -5204,6 +9140,23 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
@@ -5224,6 +9177,37 @@
       },
       "sections": [
         {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "1",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": true,
+          "rows": [
+            {
+              "value": "codex + gpt-6.1-terra",
+              "trials": 20,
+              "passed": 20,
+              "rate_limited": 0,
+              "timed": 20,
+              "mean_seconds": 127.2121533,
+              "stdev_seconds": 9.137815314000196,
+              "mean_cost_usd": null,
+              "cost_samples": 0,
+              "low_confidence": false,
+              "success_rate": 1.0
+            }
+          ],
+          "refused": null,
+          "matrix": null
+        },
+        {
           "heading": "By harness + model · version 1 · auth mode subscription · max parallel 1 · community results",
           "fixed": {
             "task": "url-shortener-api",
@@ -5239,12 +9223,48 @@
           "rows": [],
           "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
           "matrix": null
+        },
+        {
+          "heading": "By harness + model · version 1 · auth mode subscription · max parallel 3 · community results",
+          "fixed": {
+            "task": "url-shortener-api",
+            "task_version": "1",
+            "tooling_mode": "standard",
+            "auth_mode": "subscription",
+            "max_repairs": "0",
+            "max_parallel": "3",
+            "suite_sha256": "4211b9ba531c4fcb3be19ac093e48ef9589da2d43d4fc5ca5436432f9941be44"
+          },
+          "by": "harness_model",
+          "verified_only": false,
+          "rows": [],
+          "refused": "harness comparison needs a recorded provider; exclude trials recorded before provider tracking",
+          "matrix": null
         }
       ],
       "links": [
         {
           "path": "/tasks/url-shortener-api/",
           "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
+      "path": "/runs/20261202t173847z-3d3ba4-093e9e98/",
+      "kind": "run",
+      "title": "Run 20261202T173847Z-3d3ba4",
+      "description": "Run 20261202T173847Z-3d3ba4 of Task Management REST API (version 2): 80 trial(s), verified.",
+      "params": {
+        "run_id": "20261202T173847Z-3d3ba4",
+        "task": "task-management-api",
+        "task_version": "2",
+        "bundle": "submissions/task-management-api/20261202T173847Z-3d3ba4/"
+      },
+      "sections": [],
+      "links": [
+        {
+          "path": "/tasks/task-management-api/",
+          "label": "Task Management REST API"
         }
       ]
     },
@@ -5306,6 +9326,25 @@
       ]
     },
     {
+      "path": "/runs/20261125t064303z-471b19-a2cead37/",
+      "kind": "run",
+      "title": "Run 20261125T064303Z-471b19",
+      "description": "Run 20261125T064303Z-471b19 of URL Shortener API (version 1): 50 trial(s), community result.",
+      "params": {
+        "run_id": "20261125T064303Z-471b19",
+        "task": "url-shortener-api",
+        "task_version": "1",
+        "bundle": "submissions/url-shortener-api/20261125T064303Z-471b19/"
+      },
+      "sections": [],
+      "links": [
+        {
+          "path": "/tasks/url-shortener-api/",
+          "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
       "path": "/runs/20261127t223623z-cfec11-71f880a7/",
       "kind": "run",
       "title": "Run 20261127T223623Z-cfec11",
@@ -5315,6 +9354,25 @@
         "task": "url-shortener-api",
         "task_version": "1",
         "bundle": "submissions/url-shortener-api/20261127T223623Z-cfec11/"
+      },
+      "sections": [],
+      "links": [
+        {
+          "path": "/tasks/url-shortener-api/",
+          "label": "URL Shortener API"
+        }
+      ]
+    },
+    {
+      "path": "/runs/20261202t135328z-81855d-95eeec3f/",
+      "kind": "run",
+      "title": "Run 20261202T135328Z-81855d",
+      "description": "Run 20261202T135328Z-81855d of URL Shortener API (version 1): 80 trial(s), verified.",
+      "params": {
+        "run_id": "20261202T135328Z-81855d",
+        "task": "url-shortener-api",
+        "task_version": "1",
+        "bundle": "submissions/url-shortener-api/20261202T135328Z-81855d/"
       },
       "sections": [],
       "links": [
