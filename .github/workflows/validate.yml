@@ -101,3 +101,153 @@ jobs:
 
       - name: Smoke-test the site export
         run: aicsbench site export --data . --out "$RUNNER_TEMP/export" --base-url https://example.invalid/
+
+  # Builds the actual website from the prospective merge, but never deploys it.
+  # This job runs the PR's code with read-only permissions and no secrets, so a
+  # fork gets the same build. The trusted deploy/comment workflow (preview.yml)
+  # verifies this run's head, guard check and artifact before publishing.
+  preview-build:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      # The trusted website revision previews render. Bump it with the website.
+      WEB_REF: cbf8400f0d3fad3d35885a5c3a1f3e1ea63fdc0d
+      PREVIEW_PROJECT: aicsbench-data-preview
+    steps:
+      - name: Check out the prospective merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # the merge commit and its first parent, the base
+          persist-credentials: false
+
+      - name: Check out the benchmark's task catalog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aicsbench/aicsbench
+          ref: ${{ env.AICSBENCH_REF }}
+          path: .aicsbench
+          sparse-checkout: benchmarks
+          persist-credentials: false
+
+      - name: Check out the website at a trusted revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aicsbench/web
+          ref: ${{ env.WEB_REF }}
+          path: web
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install the benchmark
+        run: pip install "aicsbench @ git+https://github.com/aicsbench/aicsbench@${AICSBENCH_REF}"
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.0.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: web/.nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install the website's dependencies
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Export the prospective merged dataset
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_PROJECT: ${{ env.PREVIEW_PROJECT }}
+        run: |
+          set -euo pipefail
+          aicsbench site export --data . --out "$RUNNER_TEMP/export" \
+            --base-url "https://pr-${PR_NUMBER}.${PREVIEW_PROJECT}.pages.dev/"
+
+      - name: Build the website
+        working-directory: web
+        env:
+          EXPORT_DIR: ${{ runner.temp }}/export
+          BASE_PATH: ""
+        run: pnpm build
+
+      - name: Prepare the preview site
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview"
+          cp -a web/build "$RUNNER_TEMP/preview/site"
+          python3 .github/scripts/preview.py postprocess \
+            --site "$RUNNER_TEMP/preview/site" \
+            --repository "$GITHUB_REPOSITORY" \
+            --pr "$PR_NUMBER"
+
+      - name: Record the preview metadata
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PREVIEW_PROJECT: ${{ env.PREVIEW_PROJECT }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/preview.py metadata \
+            --repo . \
+            --export "$RUNNER_TEMP/export" \
+            --pr "$PR_NUMBER" \
+            --repository "$GITHUB_REPOSITORY" \
+            --head-sha "$HEAD_SHA" \
+            --base-sha "$(git rev-parse HEAD^1)" \
+            --merge-sha "$(git rev-parse HEAD)" \
+            --head-repo "$HEAD_REPO" \
+            --head-ref "$HEAD_REF" \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --aicsbench-ref "$AICSBENCH_REF" \
+            --web-ref "$WEB_REF" \
+            --preview-url "https://pr-${PR_NUMBER}.${PREVIEW_PROJECT}.pages.dev/" \
+            --out "$RUNNER_TEMP/preview/preview.json"
+
+      - name: Capture data preview screenshots
+        continue-on-error: true # screenshots supplement the preview, not validation
+        run: |
+          set -euo pipefail
+          metadata="$RUNNER_TEMP/preview/preview.json"
+          if [ "$(jq '.affected_runs | length' "$metadata")" -eq 0 ]; then
+            exit 0
+          fi
+          base="$RUNNER_TEMP/preview-base"
+          mkdir -p "$base/data"
+          git archive HEAD^1 | tar -x -C "$base/data"
+          aicsbench site export --data "$base/data" --out "$base/export" \
+            --base-url "$(jq -r '.preview_url' "$metadata")"
+          (
+            cd web
+            EXPORT_DIR="$base/export" BASE_PATH='' pnpm build
+            pnpm exec playwright install --with-deps chromium
+          )
+          python3 -m http.server 4175 --bind 127.0.0.1 --directory web/build & before=$!
+          python3 -m http.server 4176 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview/site" & after=$!
+          trap 'kill "$before" "$after"' EXIT
+          curl --silent --show-error --fail --retry 5 --retry-connrefused http://127.0.0.1:4175/ -o /dev/null
+          curl --silent --show-error --fail --retry 5 --retry-connrefused http://127.0.0.1:4176/ -o /dev/null
+          NODE_PATH="$PWD/web/node_modules" node .github/scripts/preview-screenshots.cjs \
+            "$metadata" "$RUNNER_TEMP/screenshots"
+          mv "$RUNNER_TEMP/screenshots" "$RUNNER_TEMP/preview/site/pr-screenshots"
+
+      - name: Upload the preview build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/preview
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: error

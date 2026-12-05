@@ -13,6 +13,7 @@ from this repository.
 | `verified-runs.txt` | Run IDs the maintainers verified, one per line. Default rankings show verified runs only. |
 | `maintainers.txt` | GitHub logins allowed to change anything outside `submissions/`. |
 | `export` branch | The site export, rebuilt by CI on every merge to `main`. Do not edit it. |
+| `docs/previews.md` | How per-PR previews are built, opened, and expired. |
 
 ## How to submit
 
@@ -31,6 +32,13 @@ from this repository.
      duplicates) and builds the site export as a smoke test;
    - **guard** checks which files changed: submissions are append-only, and only
      maintainers may change files outside `submissions/`.
+
+When both pass, a bot comment links a preview of the **prospective merged
+dataset** built from the real website, with a direct link to every run page the
+PR adds or changes. The preview is `noindex`, separate from production, and
+updates in place on every push; if live hosting is not configured, the comment
+links a downloadable artifact instead. See [docs/previews.md](docs/previews.md)
+for how it works, the artifact fallback, and retention.
 
 A merged bundle is never edited or deleted. To correct a run, submit a new run.
 Logs are optional; runs with logs get a "logs available" badge.
