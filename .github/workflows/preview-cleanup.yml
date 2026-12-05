@@ -1,0 +1,111 @@
+# Expires the hosted preview when a Data PR closes or merges.
+#
+# pull_request_target takes this file and preview.py from the base branch. It
+# never checks out the pull request. The only PR value used is its number, which
+# selects the `pr-<number>` Cloudflare Pages branch.
+name: preview-cleanup
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  group: preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out the trusted base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the pull request is still closed
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          state="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)"
+          if [ "$state" = "open" ]; then
+            echo "The pull request was reopened; keeping its preview."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Delete the preview deployments
+        if: steps.state.outputs.skip != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_PROJECT: aicsbench-data-preview
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Cloudflare Pages is not configured; no hosted preview to delete."
+            exit 0
+          fi
+          api="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${PREVIEW_PROJECT}/deployments"
+          ids_file="$RUNNER_TEMP/preview-deployment-ids"
+          : > "$ids_file"
+          # Collect first, then delete: deleting shifts page boundaries.
+          for page in $(seq 1 20); do
+            code="$(curl -sS -o "$RUNNER_TEMP/deployments.json" -w '%{http_code}' \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "$api?env=preview&per_page=100&page=$page")"
+            if [ "$code" = "404" ]; then
+              echo "No preview project named $PREVIEW_PROJECT; nothing to delete."
+              exit 0
+            fi
+            if [ "$code" != "200" ]; then
+              echo "::error::Cloudflare API returned $code"
+              cat "$RUNNER_TEMP/deployments.json"
+              exit 1
+            fi
+            python3 .github/scripts/preview.py deployment-ids \
+              --deployments "$RUNNER_TEMP/deployments.json" \
+              --pr "$PR_NUMBER" --project "$PREVIEW_PROJECT" >> "$ids_file"
+            count="$(jq '.result | length' "$RUNNER_TEMP/deployments.json")"
+            if [ "$count" -lt 100 ]; then
+              break
+            fi
+          done
+          mapfile -t ids < "$ids_file"
+          if [ "${#ids[@]}" -eq 0 ]; then
+            echo "No preview deployments for PR #$PR_NUMBER."
+            exit 0
+          fi
+          deleted=0
+          for id in "${ids[@]}"; do
+            curl -fsS -X DELETE \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "$api/$id?force=true" > /dev/null
+            deleted=$((deleted + 1))
+          done
+          echo "Deleted $deleted preview deployment(s) for PR #$PR_NUMBER."
+
+      - name: Mark the preview comment expired
+        if: steps.state.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/preview.py comment \
+            --status expired \
+            --repository "$GITHUB_REPOSITORY" \
+            --pr "$PR_NUMBER" \
+            --head-sha "$HEAD_SHA" \
+            --out "$RUNNER_TEMP/comment.md"
+          .github/scripts/upsert-comment.sh "$PR_NUMBER" "$RUNNER_TEMP/comment.md" --if-exists
