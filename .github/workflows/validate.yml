@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # The benchmark version that validates and exports. Bump it in its own PR.
-  AICSBENCH_REF: 3a234a9877cc0424da216176ed693e840127d011
+  AICSBENCH_REF: a5a0a714ab46ac5439cef1dcf8dcf47a2054eba5
   # The pip-installed package ships no task catalog; it comes from the same ref.
   BENCHMARK_TASKS_DIR: .aicsbench/benchmarks/tasks
   BENCHMARK_STACKS_DIR: .aicsbench/benchmarks/stacks
@@ -114,7 +114,7 @@ jobs:
       contents: read
     env:
       # The trusted website revision previews render. Bump it with the website.
-      WEB_REF: cbf8400f0d3fad3d35885a5c3a1f3e1ea63fdc0d
+      WEB_REF: e4cc1ba2370e383577124675712c0c6d0adf1575
       PREVIEW_PROJECT: aicsbench-data-preview
     steps:
       - name: Check out the prospective merge

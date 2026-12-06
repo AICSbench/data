@@ -23,7 +23,7 @@ concurrency:
 
 env:
   # The benchmark version that exports. Keep it equal to validate.yml's.
-  AICSBENCH_REF: 3a234a9877cc0424da216176ed693e840127d011
+  AICSBENCH_REF: a5a0a714ab46ac5439cef1dcf8dcf47a2054eba5
   BENCHMARK_TASKS_DIR: .aicsbench/benchmarks/tasks
   BENCHMARK_STACKS_DIR: .aicsbench/benchmarks/stacks
 
