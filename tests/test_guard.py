@@ -156,15 +156,16 @@ def test_renaming_a_protected_file_away_is_refused():
 
 @pytest.mark.parametrize(
     "path", ["README.md", "LICENSE-DATA", "tests/test_guard.py", "submissionsX/a.json",
-             "submissions", "export/data/trials.json"]
+             "submissions", "export/data/trials.json", "run-metadata.json"]
 )
 def test_contributor_may_not_touch_files_outside_submissions(path):
     problems = judge([added(path)])
     assert len(problems) == 1 and "outside submissions/" in problems[0]
 
 
-def test_maintainer_may_touch_other_files():
-    assert judge([{"filename": "README.md", "status": "modified"}], author="dyaskur") == []
+@pytest.mark.parametrize("path", ["README.md", "run-metadata.json"])
+def test_maintainer_may_touch_other_files(path):
+    assert judge([{"filename": path, "status": "modified"}], author="dyaskur") == []
 
 
 def test_one_bad_file_refuses_a_mixed_pr():
