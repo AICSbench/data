@@ -1,8 +1,8 @@
 {
   "export_schema": 1,
-  "built_at": "2026-12-05T03:24:17.960599Z",
+  "built_at": "2026-12-12T21:19:24.717099Z",
   "platform_version": "0.1.0",
   "platform_git_commit": null,
   "data_commit": "b9de6be16421f0fed674d6c995845db33917c199",
-  "base_url": "https://aicsbench.github.io/web/"
+  "base_url": "https://aicsbench.com/"
 }
